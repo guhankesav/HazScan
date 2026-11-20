@@ -1,0 +1,393 @@
+{
+ "exceptions": [
+  {
+   "id": "li-smaller-cells",
+   "title": "Smaller cells or batteries",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "173.185(c)",
+   "excerpt": [
+    {
+     "text": "Other than as specifically stated below, a package containing lithium cells or batteries, or lithium cells or batteries packed with, or contained in, equipment, that meets the conditions of this paragraph is excepted from the requirements in subparts C through H of part 172 of this subchapter and the UN performance packaging requirements in paragraphs (b)(3)(ii) and (iii) of this section under the following conditions and limitations."
+    }
+   ],
+   "conditions": [
+    {
+     "input": "Watt-hour rating of each cell and battery",
+     "passage": "173.185(c)(1)(i)",
+     "text": "The Watt-hour (Wh) rating may not exceed 20 Wh for a lithium ion cell or 100 Wh for a lithium ion battery."
+    },
+    {
+     "input": "Lithium content (lithium metal cells and batteries)",
+     "passage": "173.185(c)(1)(ii)",
+     "text": "The lithium content may not exceed 1 g for a lithium metal cell or 2 g for a lithium metal battery."
+    },
+    {
+     "input": "Outer package marking or label",
+     "passage": "173.185(c)(1)(iii)",
+     "text": "Except when lithium cells or batteries are packed with or contained in equipment in quantities not exceeding 5 kg net weight, the outer package that contains lithium cells or batteries must be appropriately marked:"
+    },
+    {
+     "input": "Marking visible on any overpack",
+     "passage": "173.185(c)(1)(vi)",
+     "text": "When a package marked or labeled in accordance with paragraph (c)(1)(iii) or (iv) of this section is placed in an overpack, the selected marking or label must either be clearly visible through the overpack, or the marking or label must also be affixed on the outside of the overpack."
+    },
+    {
+     "input": "Gross weight of each package",
+     "passage": "173.185(c)(1)(vii)",
+     "text": "Except when lithium cells or batteries are packed with, or contained in, equipment, each package must not exceed 30 kg (66 pounds) gross weight."
+    },
+    {
+     "input": "Inner packaging and strong rigid outer package",
+     "passage": "173.185(c)(2)",
+     "text": "Lithium cells and batteries must be packed in inner packagings that completely enclose the cell or battery then placed in a strong rigid outer package unless the cell or battery is contained in equipment and is afforded equivalent protection by the equipment in which it is contained."
+    },
+    {
+     "input": "1.2 meter drop test capability",
+     "passage": "173.185(c)(2)",
+     "text": "each package of lithium cells or batteries, or the completed package when packed with equipment, must be capable of withstanding a 1.2 meter drop test"
+    },
+    {
+     "input": "Lithium battery mark",
+     "passage": "173.185(c)(3)",
+     "text": "Each package must display the lithium battery mark except when a package contains only button cell batteries contained in equipment (including circuit boards), or when a consignment contains two packages or fewer where each package contains not more than four lithium cells or two lithium batteries contained in equipment."
+    },
+    {
+     "input": "Additional conditions if carried by aircraft",
+     "passage": "173.185(c)(4)",
+     "text": "Air transportation for smaller lithium cells or batteries packed with, or contained in, equipment."
+    },
+    {
+     "input": "Additional conditions if carried by aircraft",
+     "passage": "173.185(c)(5)",
+     "text": "Air transportation for smaller lithium cells and batteries."
+    }
+   ]
+  },
+  {
+   "id": "li-highway-rail-limits",
+   "title": "Higher limits for highway or rail only",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "173.185(c)(1)(iv)",
+   "excerpt": [
+    {
+     "text": "For transportation by highway or rail only, the lithium content of the cell and battery may be increased to 5 g for a lithium metal cell or 25 g for a lithium metal battery and 60 Wh for a lithium ion cell or 300 Wh for a lithium ion battery, provided the outer package is marked: “LITHIUM BATTERIES—FORBIDDEN FOR TRANSPORT ABOARD AIRCRAFT AND VESSEL.”"
+    }
+   ],
+   "modes": [
+    "highway",
+    "rail"
+   ],
+   "mode_basis": {
+    "passage": "173.185(c)(1)(iv)",
+    "text": "For transportation by highway or rail only"
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "173.185(c)(1)(iv)",
+     "text": "For transportation by highway or rail only"
+    },
+    {
+     "input": "Watt-hour rating of each cell and battery",
+     "passage": "173.185(c)(1)(iv)",
+     "text": "60 Wh for a lithium ion cell or 300 Wh for a lithium ion battery"
+    },
+    {
+     "input": "Outer package marking",
+     "passage": "173.185(c)(1)(iv)",
+     "text": "provided the outer package is marked: “LITHIUM BATTERIES—FORBIDDEN FOR TRANSPORT ABOARD AIRCRAFT AND VESSEL.”"
+    }
+   ]
+  },
+  {
+   "id": "li-disposal-recycling",
+   "title": "Disposal or recycling by motor vehicle",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "173.185(d)",
+   "excerpt": [
+    {
+     "text": "A lithium cell or battery, including a lithium cell or battery contained in equipment, that is transported by motor vehicle to a permitted storage facility or disposal site, or for purposes of recycling, is excepted—"
+    }
+   ],
+   "modes": [
+    "highway"
+   ],
+   "mode_basis": {
+    "passage": "173.185(d)",
+    "text": "transported by motor vehicle"
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "173.185(d)",
+     "text": "transported by motor vehicle"
+    },
+    {
+     "input": "Destination or purpose",
+     "passage": "173.185(d)",
+     "text": "to a permitted storage facility or disposal site, or for purposes of recycling"
+    },
+    {
+     "input": "Strong outer packaging",
+     "passage": "173.185(d)(1)",
+     "text": "when packed in a strong outer packaging conforming to the applicable requirements of subpart B of this part"
+    },
+    {
+     "input": "Size, packaging and hazard communication conditions",
+     "passage": "173.185(d)(2)",
+     "text": "From subparts C through H of part 172 of this subchapter when the lithium cell or battery meets the size, packaging, and hazard communication conditions in paragraph (c)(1)-(3) of this section."
+    }
+   ]
+  },
+  {
+   "id": "li-low-production",
+   "title": "Low production runs and prototypes",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "173.185(e)",
+   "excerpt": [
+    {
+     "text": "Low production runs (i.e., annual production runs consisting of not more than 100 lithium cells or batteries), prototype lithium cells or batteries transported for purposes of testing, and equipment containing such cells or batteries are excepted from the testing and record keeping requirements of paragraph (a) of this section, provided:"
+    }
+   ],
+   "conditions": [
+    {
+     "input": "Annual production run size, or prototype for testing",
+     "passage": "173.185(e)",
+     "text": "annual production runs consisting of not more than 100 lithium cells or batteries"
+    },
+    {
+     "input": "Individual non-metallic inner packaging and cushioning",
+     "passage": "173.185(e)(1)",
+     "text": "each cell or battery is individually packed in a non-metallic inner packaging, inside an outer packaging, and is surrounded by cushioning material that is non-combustible and electrically non-conductive, or contained in equipment."
+    },
+    {
+     "input": "Outer packaging at the Packing Group I level",
+     "passage": "173.185(e)(3)",
+     "text": "The inner packaging or equipment is placed in one of the following outer packagings that meet the requirements of part 178, subparts L and M, of this subchapter at the Packing Group I level."
+    },
+    {
+     "input": "Shipping paper notation",
+     "passage": "173.185(e)(8)",
+     "text": "Shipping papers must include the following notation: “Transport in accordance with § 173.185(e).”"
+    }
+   ]
+  },
+  {
+   "id": "li-medical-device-air",
+   "title": "Medical device batteries by air",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "173.185(g)",
+   "excerpt": [
+    {
+     "text": "up to two replacement lithium cells or batteries specifically used for a medical device as defined in this section may be transported as cargo on a passenger aircraft."
+    }
+   ],
+   "modes": [
+    "air"
+   ],
+   "mode_basis": {
+    "passage": "173.185(g)",
+    "text": "Limited exceptions to restrictions on air transportation of medical device batteries."
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "173.185(g)",
+     "text": "Limited exceptions to restrictions on air transportation of medical device batteries."
+    }
+   ]
+  },
+  {
+   "id": "placard-small-load",
+   "title": "Placards on loads under 454 kg (1,001 pounds)",
+   "materials": [
+    "un1203",
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "172.504(c)",
+   "excerpt": [
+    {
+     "text": "Except for bulk packagings and hazardous materials subject to § 172.505, when hazardous materials covered by table 2 of this section are transported by highway or rail, placards are not required on—"
+    }
+   ],
+   "modes": [
+    "highway",
+    "rail"
+   ],
+   "mode_basis": {
+    "passage": "172.504(c)",
+    "text": "are transported by highway or rail"
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "172.504(c)",
+     "text": "are transported by highway or rail"
+    },
+    {
+     "input": "Not a bulk packaging and not subject to § 172.505",
+     "passage": "172.504(c)",
+     "text": "Except for bulk packagings and hazardous materials subject to § 172.505"
+    },
+    {
+     "input": "Aggregate gross weight of table 2 materials",
+     "passage": "172.504(c)(1)",
+     "text": "A transport vehicle or freight container which contains less than 454 kg (1001 pounds) aggregate gross weight of hazardous materials covered by table 2 of paragraph (e) of this section; or"
+    }
+   ]
+  },
+  {
+   "id": "class9-placard-domestic",
+   "title": "CLASS 9 placard in domestic transportation",
+   "materials": [
+    "un3480",
+    "un3481-contained",
+    "un3481-packed"
+   ],
+   "passage": "172.504(f)(9)",
+   "excerpt": [
+    {
+     "text": "For Class 9, a CLASS 9 placard is not required for domestic transportation, including that portion of international transportation, defined in § 171.8 of this subchapter, which occurs within the United States."
+    }
+   ],
+   "conditions": [
+    {
+     "input": "Domestic transportation, or the portion of international transportation within the United States",
+     "passage": "172.504(f)(9)",
+     "text": "For Class 9, a CLASS 9 placard is not required for domestic transportation, including that portion of international transportation, defined in § 171.8 of this subchapter, which occurs within the United States."
+    },
+    {
+     "input": "Bulk packaging identification number display",
+     "passage": "172.504(f)(9)",
+     "text": "However, a bulk packaging must be marked with the appropriate identification number on a CLASS 9 placard, an orange panel, or a white square-on-point display configuration as required by subpart D of this part."
+    }
+   ]
+  },
+  {
+   "id": "flammable-limited-quantity",
+   "title": "Limited quantities of flammable liquids",
+   "materials": [
+    "un1203"
+   ],
+   "passage": "173.150(b)",
+   "excerpt": [
+    {
+     "text": "Limited quantities of flammable liquids (Class 3) and combustible liquids are excepted from labeling requirements, unless the material is offered for transportation or transported by aircraft, and are excepted from the specification packaging requirements of this subchapter when packaged in combination packagings according to this paragraph."
+    }
+   ],
+   "conditions": [
+    {
+     "input": "Shipping papers still required by vessel",
+     "passage": "173.150(b)",
+     "text": "A limited quantity package that conforms to the provisions of this section is not subject to the shipping paper requirements of subpart C of part 172 of this subchapter, unless the material meets the definition of a hazardous substance, hazardous waste, marine pollutant, or is offered for transportation and transported by aircraft or vessel"
+    },
+    {
+     "input": "Gross weight of each package",
+     "passage": "173.150(b)",
+     "text": "Each package must conform to the packaging requirements of subpart B of this part and may not exceed 30 kg (66 pounds) gross weight."
+    },
+    {
+     "input": "Inner packaging net capacity (Packing Group II)",
+     "passage": "173.150(b)(2)",
+     "text": "For flammable liquids in Packing Group II, inner packagings not over 1.0 L (0.3 gallons) net capacity each, packed in a strong outer packaging."
+    }
+   ]
+  },
+  {
+   "id": "gasoline-dispenser",
+   "title": "Gasoline dispensers to a repair facility",
+   "materials": [
+    "un1203"
+   ],
+   "passage": "173.150(h)",
+   "excerpt": [
+    {
+     "text": "Diesel fuel (NA1993) and Gasoline (UN1203) may be transported one way, by motor vehicle, directly from the loading location to an equipment repair facility, in a non-DOT specification, non-bulk packaging, known as a gasoline dispenser, that has been removed from service at a fueling station under the following conditions:"
+    }
+   ],
+   "modes": [
+    "highway"
+   ],
+   "mode_basis": {
+    "passage": "173.150(h)",
+    "text": "by motor vehicle"
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "173.150(h)",
+     "text": "by motor vehicle"
+    },
+    {
+     "input": "Inlet and outlet piping capped or plugged",
+     "passage": "173.150(h)(1)",
+     "text": "Prior to loading, each dispenser must be prepared for transportation by capping or plugging all product inlet and outlet piping, so that no fluid may be released during transportation;"
+    },
+    {
+     "input": "Gasoline in each dispenser",
+     "passage": "173.150(h)(2)",
+     "text": "No dispenser may contain more than 2 gallons of gasoline; and"
+    },
+    {
+     "input": "Blocking, bracing or strapping",
+     "passage": "173.150(h)(3)",
+     "text": "Each dispenser must be blocked, braced or strapped to the motor vehicle in accordance with the requirements of this subchapter to prevent shifting during transportation."
+    }
+   ]
+  },
+  {
+   "id": "flammable-reverse-logistics",
+   "title": "Reverse logistics",
+   "materials": [
+    "un1203"
+   ],
+   "passage": "173.150(i)",
+   "excerpt": [
+    {
+     "text": "Hazardous materials meeting the definition of “reverse logistics” under § 171.8 of this subchapter and in compliance with paragraph (b) of this section may be offered for transport and transported in highway transportation in accordance with § 173.157."
+    }
+   ],
+   "modes": [
+    "highway"
+   ],
+   "mode_basis": {
+    "passage": "173.150(i)",
+    "text": "transported in highway transportation"
+   },
+   "conditions": [
+    {
+     "input": "Mode of transport",
+     "passage": "173.150(i)",
+     "text": "transported in highway transportation"
+    },
+    {
+     "input": "Definition of reverse logistics and compliance with paragraph (b)",
+     "passage": "173.150(i)",
+     "text": "meeting the definition of “reverse logistics” under § 171.8 of this subchapter and in compliance with paragraph (b) of this section"
+    }
+   ]
+  }
+ ]
+}

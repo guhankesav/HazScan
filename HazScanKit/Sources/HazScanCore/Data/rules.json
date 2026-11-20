@@ -1,0 +1,1436 @@
+{
+ "rules": [
+  {
+   "id": "doc-basic-description",
+   "title": "Basic description on the shipping paper",
+   "guidance": "The shipping paper must show the identification number, proper shipping name, hazard class and packing group (if any), plus total quantity and number and type of packages.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.202(a)",
+   "source": {
+    "passage": "172.202(a)"
+   },
+   "excerpt": [
+    {
+     "text": "The shipping description of a hazardous material on the shipping paper must include:"
+    }
+   ],
+   "verification_hint": "Expect the basic description to read: {basic_description}. Paragraph (b) requires these elements in sequence with nothing interspersed.",
+   "conditions": [
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "all": [
+         {
+          "field": "packaging",
+          "operator": "=",
+          "value": "limited_quantity"
+         },
+         {
+          "field": "exceptions_ref",
+          "operator": "!=",
+          "value": "None"
+         }
+        ]
+       },
+       {
+        "field": "mode",
+        "operator": "=",
+        "value": "highway"
+       }
+      ]
+     }
+    }
+   ],
+   "trace": "Applies because {un_id} is offered for transportation by {mode} and no shipping paper exception was declared."
+  },
+  {
+   "id": "doc-pih-zone",
+   "title": "Inhalation hazard wording and zone",
+   "guidance": "The words “Poison-Inhalation Hazard” or “Toxic-Inhalation Hazard” and “Zone {pih_zone}” must follow the shipping description.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.203(m)",
+   "source": {
+    "passage": "172.203(m)"
+   },
+   "excerpt": [
+    {
+     "text": "Notwithstanding the hazard class to which a material is assigned, for materials that are poisonous by inhalation (see § 171.8 of this subchapter), the words “Poison-Inhalation Hazard” or “Toxic-Inhalation Hazard” and the words “Zone A”, “Zone B”, “Zone C”, or “Zone D” for gases or “Zone A” or “Zone B” for liquids, as appropriate, shall be entered on the shipping paper immediately following the shipping description."
+    }
+   ],
+   "verification_hint": "Look immediately after the basic description for the inhalation hazard words and the zone letter.",
+   "conditions": [
+    {
+     "field": "pih_zone",
+     "operator": "exists"
+    }
+   ],
+   "trace": "Applies because special provision {pih_special_provision} on the table row for {un_id} identifies it as poisonous by inhalation in Hazard Zone {pih_zone}."
+  },
+  {
+   "id": "doc-marine-pollutant",
+   "title": "“Marine Pollutant” on the shipping paper",
+   "guidance": "The words “Marine Pollutant” must be entered in association with the basic description.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.203(l)(2)",
+   "source": {
+    "passage": "172.203(l)(2)"
+   },
+   "excerpt": [
+    {
+     "text": "The words “Marine Pollutant” shall be entered in association with the basic description for a material which is a marine pollutant."
+    }
+   ],
+   "verification_hint": "Paragraph (l)(4) excepts non-bulk packagings only when no part of the transportation is by vessel.",
+   "conditions": [
+    {
+     "field": "marine_pollutant",
+     "operator": "=",
+     "value": true
+    },
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    }
+   ],
+   "trace": "Applies because {proper_shipping_name} is in the Appendix B list of marine pollutants and the shipment moves by vessel."
+  },
+  {
+   "id": "doc-flashpoint",
+   "title": "Minimum flashpoint for water shipments",
+   "guidance": "For Class 3 materials shipped by water, a minimum flashpoint of 60 °C (140 °F) or below must be shown in °C closed cup with the basic description.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.203(i)(2)",
+   "source": {
+    "passage": "172.203(i)(2)"
+   },
+   "excerpt": [
+    {
+     "passage": "172.203(i)",
+     "text": "Each shipment by water must have the following additional shipping paper entries:"
+    },
+    {
+     "text": "A minimum flashpoint, if 60 °C (140 °F) or below (in °C closed cup (c.c.)), in association with the basic description, for Class 3 flammable liquid materials (as a primary or subsidiary hazard)."
+    }
+   ],
+   "verification_hint": "Look for an entry such as “(-43 °C c.c.)” with the basic description.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "hazard_class",
+     "operator": "=",
+     "value": "3"
+    }
+   ],
+   "trace": "Applies because {un_id} is Class 3 and the shipment moves by vessel."
+  },
+  {
+   "id": "doc-lithium-status",
+   "title": "Damaged, disposal or recycling wording",
+   "guidance": "For shipments by water the shipping paper must show “DAMAGED/DEFECTIVE”, “LITHIUM BATTERIES FOR DISPOSAL” or “LITHIUM BATTERIES FOR RECYCLING”, as appropriate.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.203(i)(4)",
+   "source": {
+    "passage": "172.203(i)(4)"
+   },
+   "excerpt": [
+    {
+     "passage": "172.203(i)",
+     "text": "Each shipment by water must have the following additional shipping paper entries:"
+    },
+    {
+     "text": "For lithium cells or batteries transported in accordance with § 173.185(f), “DAMAGED/DEFECTIVE”; and for lithium cells or batteries transported for purposes of disposal or recycling, “LITHIUM BATTERIES FOR DISPOSAL” or “LITHIUM BATTERIES FOR RECYCLING”, as appropriate."
+    }
+   ],
+   "verification_hint": "Confirm the wording on the paper matches the condition of the batteries declared.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "declarations",
+     "operator": "contains_any",
+     "value": [
+      "damaged_defective",
+      "disposal_recycling"
+     ]
+    }
+   ],
+   "trace": "Applies because the lithium batteries were declared as damaged/defective or for disposal or recycling, and the shipment moves by vessel."
+  },
+  {
+   "id": "doc-limited-quantity-entry",
+   "title": "“Limited Quantity” on the shipping paper",
+   "guidance": "When a shipping paper is required, the words “Limited Quantity” or “Ltd Qty” must follow the basic description.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.203(b)",
+   "source": {
+    "passage": "172.203(b)"
+   },
+   "excerpt": [
+    {
+     "text": "When a shipping paper is required by this subchapter, the description for a material offered for transportation as “limited quantity,” as authorized by this subchapter, must include the words “Limited Quantity” or “Ltd Qty” following the basic description."
+    }
+   ],
+   "verification_hint": "A limited quantity moving by vessel still needs a shipping paper (see §173.150(b)).",
+   "conditions": [
+    {
+     "all": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "!=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    }
+   ],
+   "trace": "Applies because the shipment was declared as a limited quantity and moves by vessel, so a shipping paper is still required."
+  },
+  {
+   "id": "doc-packing-group-gasoline",
+   "title": "Packing Group II must be declared",
+   "guidance": "Gasoline for use in internal combustion engines must be assigned to Packing Group II regardless of volatility.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.102(c)(1), special provision 177",
+   "source": {
+    "section": "172.102",
+    "code": "177"
+   },
+   "excerpt": [
+    {
+     "text": "Gasoline, or, ethanol and gasoline mixtures, for use in internal combustion engines (e.g., in automobiles, stationary engines and other engines) must be assigned to Packing Group II regardless of variations in volatility."
+    }
+   ],
+   "verification_hint": "Check that the shipping paper and package marks show PG II, not PG I or III.",
+   "conditions": [
+    {
+     "field": "special_provisions",
+     "operator": "contains",
+     "value": "177"
+    }
+   ],
+   "trace": "Applies because special provision 177 is listed in column 7 of the table row for {un_id}."
+  },
+  {
+   "id": "doc-emergency-phone",
+   "title": "Emergency response telephone number",
+   "guidance": "The shipping paper must show a numeric emergency response telephone number that is monitored at all times the material is in transportation.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.604(a)",
+   "source": {
+    "passage": "172.604(a)"
+   },
+   "excerpt": [
+    {
+     "text": "A person who offers a hazardous material for transportation must provide a numeric emergency response telephone number, including the area code, for use in an emergency involving the hazardous material."
+    }
+   ],
+   "verification_hint": "Check the number includes the area or country code and identifies the offeror or the registered service provider. Some international shipments made under the IMDG Code are excepted; see §176.11(a).",
+   "conditions": [
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "!=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    }
+   ],
+   "trace": "Applies because {un_id} was not declared as a limited quantity or other excepted shipment (see §172.604(d))."
+  },
+  {
+   "id": "doc-certification",
+   "title": "Shipper's certification",
+   "guidance": "The shipping paper must carry the shipper's signed certification that the material is properly classified, described, packaged, marked and labeled.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 172.204(a)",
+   "source": {
+    "passage": "172.204(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as provided in paragraphs (b) and (c) of this section, each person who offers a hazardous material for transportation shall certify that the material is offered for transportation in accordance with this subchapter"
+    }
+   ],
+   "verification_hint": "Either wording in (a)(1) or (a)(2) is acceptable. For vessels, §176.27(a) bars carriage without this certificate.",
+   "conditions": [
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "all": [
+         {
+          "field": "packaging",
+          "operator": "=",
+          "value": "limited_quantity"
+         },
+         {
+          "field": "exceptions_ref",
+          "operator": "!=",
+          "value": "None"
+         }
+        ]
+       },
+       {
+        "field": "mode",
+        "operator": "=",
+        "value": "highway"
+       }
+      ]
+     }
+    }
+   ],
+   "trace": "Applies because a shipping paper is required for {un_id} moving by {mode}."
+  },
+  {
+   "id": "doc-container-packing-certificate",
+   "title": "Container packing certificate",
+   "guidance": "Whoever packed the freight container must give the vessel operator a signed container packing certificate.",
+   "category": "documentation",
+   "kind": "requirement",
+   "citation": "49 CFR 176.27(c)(1)",
+   "source": {
+    "passage": "176.27(c)(1)"
+   },
+   "excerpt": [
+    {
+     "text": "A person responsible for packing or loading a freight container or transport vehicle with packages of hazardous materials for transportation by a manned vessel in ocean or coastwise service, must provide the vessel operator, at the time the shipment is offered for transportation by vessel, with a signed container packing certificate"
+    }
+   ],
+   "verification_hint": "The statement may be on the shipping paper or a separate document.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    }
+   ],
+   "trace": "Applies because packages of {un_id} are loaded in a freight container or transport vehicle for carriage by vessel."
+  },
+  {
+   "id": "mark-name-and-id",
+   "title": "Proper shipping name and UN number on each package",
+   "guidance": "Each non-bulk package must be marked with the proper shipping name and the identification number, with the UN number at least 12 mm high.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 172.301(a)(1)",
+   "source": {
+    "passage": "172.301(a)(1)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as otherwise provided by this subchapter, each person who offers a hazardous material for transportation in a non-bulk packaging must mark the package with the proper shipping name and identification number (preceded by “UN”, “NA” or “ID,” as appropriate), as shown in the § 172.101 Hazardous Materials Table."
+    }
+   ],
+   "verification_hint": "Expect “{proper_shipping_name}” and “{un_id}”. Smaller packages may use reduced character heights; see paragraph (a)(1).",
+   "conditions": [
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    }
+   ],
+   "trace": "Applies because {un_id} is in non-bulk packaging and no marking exception was declared."
+  },
+  {
+   "id": "mark-orientation",
+   "title": "Orientation arrows on packages of liquid",
+   "guidance": "Non-bulk combination packages with inner packagings of liquid must be packed closures-up and marked with orientation arrows on two opposite vertical sides.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 172.312(a)",
+   "source": {
+    "passage": "172.312(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as provided in this section, each non-bulk combination package having inner packagings containing liquid hazardous materials, single packaging fitted with vents, or open cryogenic receptacle intended for the transport of refrigerated liquefied gases must be:"
+    }
+   ],
+   "verification_hint": "Paragraph (c) lists exceptions, including packages whose inner packagings are cylinders.",
+   "conditions": [
+    {
+     "field": "state",
+     "operator": "=",
+     "value": "liquid"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because the material was declared as a liquid in non-bulk packaging."
+  },
+  {
+   "id": "mark-inhalation-hazard",
+   "title": "“Inhalation Hazard” marking",
+   "guidance": "Packages must be marked “Inhalation Hazard” with the labels and shipping name, unless those words already appear on the label or placard.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 172.313(a)",
+   "source": {
+    "passage": "172.313(a)"
+   },
+   "excerpt": [
+    {
+     "text": "A material poisonous by inhalation (see § 171.8 of this subchapter) shall be marked “Inhalation Hazard” in association with the required labels or placards, as appropriate, and shipping name when required."
+    },
+    {
+     "text": "When the words “Inhalation Hazard” appear on the label, as prescribed in §§ 172.416 and 172.429, or placard, as prescribed in §§ 172.540 and 172.555, the “Inhalation Hazard” marking is not required on the package."
+    }
+   ],
+   "verification_hint": "The POISON GAS label prescribed in §172.416 carries the words “Inhalation Hazard”, which satisfies this marking.",
+   "conditions": [
+    {
+     "field": "pih_zone",
+     "operator": "exists"
+    }
+   ],
+   "trace": "Applies because special provision {pih_special_provision} identifies {un_id} as poisonous by inhalation."
+  },
+  {
+   "id": "mark-marine-pollutant",
+   "title": "MARINE POLLUTANT mark",
+   "guidance": "For vessel transportation each non-bulk package must show the MARINE POLLUTANT mark next to the hazard labels, and the freight container must show it on each side and each end.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 172.322(a)(2)",
+   "source": {
+    "passage": "172.322(a)(2)"
+   },
+   "excerpt": [
+    {
+     "passage": "172.322(a)",
+     "text": "For vessel transportation of each non-bulk packaging that contains a marine pollutant—"
+    },
+    {
+     "text": "Except as otherwise provided in this subchapter, the MARINE POLLUTANT mark shall be placed in association with the hazard warning labels required by subpart E of this part or, in the absence of any labels, in association with the marked proper shipping name."
+    }
+   ],
+   "verification_hint": "Paragraph (c) covers the freight container; paragraph (d) lists exceptions for small inner packagings.",
+   "conditions": [
+    {
+     "field": "marine_pollutant",
+     "operator": "=",
+     "value": true
+    },
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because {proper_shipping_name} is in the Appendix B list of marine pollutants and the non-bulk packages move by vessel."
+  },
+  {
+   "id": "mark-limited-quantity",
+   "title": "Limited quantity mark",
+   "guidance": "Each package must display the limited quantity square-on-point mark on at least one side or end.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 172.315(a)",
+   "source": {
+    "passage": "172.315(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except for an article or substance of Class 7 prepared in accordance with subpart I of part 173, a package prepared in accordance with applicable limited quantity requirements in part 173 of this subchapter and offered for transportation by a mode other than air must display the limited quantity marking shown in paragraph (a)(1) of this section."
+    }
+   ],
+   "verification_hint": "A package with this mark is not subject to the §172.301 marking requirements unless it also contains a hazardous substance or hazardous waste.",
+   "conditions": [
+    {
+     "all": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "!=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because the shipment was declared as a limited quantity."
+  },
+  {
+   "id": "mark-lithium-battery-mark",
+   "title": "Lithium battery mark",
+   "guidance": "Each package must display the lithium battery mark showing the UN number.",
+   "category": "marking",
+   "kind": "requirement",
+   "citation": "49 CFR 173.185(c)(3)",
+   "source": {
+    "passage": "173.185(c)(3)"
+   },
+   "excerpt": [
+    {
+     "text": "Each package must display the lithium battery mark except when a package contains only button cell batteries contained in equipment (including circuit boards), or when a consignment contains two packages or fewer where each package contains not more than four lithium cells or two lithium batteries contained in equipment."
+    }
+   ],
+   "verification_hint": "Expect “{un_id}” on the mark. Exceptions apply to button cells in equipment and to small consignments of batteries contained in equipment.",
+   "conditions": [
+    {
+     "field": "declarations",
+     "operator": "contains",
+     "value": "smaller_cells"
+    }
+   ],
+   "trace": "Applies because the shipment was declared under the smaller cells or batteries exception in §173.185(c)."
+  },
+  {
+   "id": "label-column-6",
+   "title": "Hazard labels: {labels}",
+   "guidance": "Each non-bulk package must carry the labels given in column 6 of the table row: {labels}.",
+   "category": "labeling",
+   "kind": "requirement",
+   "citation": "49 CFR 172.400(a)",
+   "source": {
+    "passage": "172.400(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as specified in § 172.400a, each person who offers for transportation or transports a hazardous material in any of the following packages or containment devices, shall label the package or containment device with labels specified for the material in the § 172.101 table and in this subpart:"
+    }
+   ],
+   "verification_hint": "The first code is the primary hazard; any others are subsidiary hazard labels.",
+   "conditions": [
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    }
+   ],
+   "trace": "Applies because column 6 of the table row for {un_id} lists label codes {labels} and the packaging is non-bulk."
+  },
+  {
+   "id": "label-lithium-battery",
+   "title": "Class 9 label must be the LITHIUM BATTERY label",
+   "guidance": "When a label is required it must be the LITHIUM BATTERY label of §172.447, not the plain Class 9 label.",
+   "category": "labeling",
+   "kind": "requirement",
+   "citation": "49 CFR 172.102(c)(1), special provision 422",
+   "source": {
+    "section": "172.102",
+    "code": "422"
+   },
+   "excerpt": [
+    {
+     "text": "When labelling is required, the label to be used must be the label shown in § 172.447. When a placard is displayed, the placard must be the placard shown in § 172.560."
+    }
+   ],
+   "verification_hint": "The lithium battery label shows a battery group, one broken and emitting flame, in the lower half.",
+   "conditions": [
+    {
+     "field": "special_provisions",
+     "operator": "contains",
+     "value": "422"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    }
+   ],
+   "trace": "Applies because special provision 422 is listed in column 7 of the table row for {un_id}."
+  },
+  {
+   "id": "placard-required",
+   "title": "{placard} placards on the freight container",
+   "guidance": "The freight container must display {placard} placards on each side and each end.",
+   "category": "placarding",
+   "kind": "requirement",
+   "citation": "49 CFR 172.504(a)",
+   "source": {
+    "passage": "172.504(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as otherwise provided in this subchapter, each bulk packaging, freight container, unit load device, transport vehicle or rail car containing any quantity of a hazardous material must be placarded on each side and each end with the type of placards specified in tables 1 and 2 of this section"
+    }
+   ],
+   "verification_hint": "{placard} is the placard named for class {hazard_class} in Table {placard_table} of §172.504(e). The under-454 kg exception in paragraph (c) is written for highway and rail.",
+   "conditions": [
+    {
+     "field": "placard_table",
+     "operator": "exists"
+    },
+    {
+     "field": "hazard_class",
+     "operator": "!=",
+     "value": "9"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "!=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "field": "mode",
+        "operator": "=",
+        "value": "highway"
+       },
+       {
+        "field": "placard_table",
+        "operator": "=",
+        "value": "2"
+       },
+       {
+        "any": [
+         {
+          "field": "packaging",
+          "operator": "=",
+          "value": "non_bulk"
+         },
+         {
+          "field": "exceptions_ref",
+          "operator": "=",
+          "value": "None"
+         }
+        ]
+       },
+       {
+        "field": "quantity",
+        "operator": "<",
+        "value": 454,
+        "unit": "kg"
+       }
+      ]
+     }
+    }
+   ],
+   "trace": "Applies because class {hazard_class} is a Table {placard_table} material and no placarding exception fits the declared shipment."
+  },
+  {
+   "id": "placard-small-load-exception",
+   "title": "Placards may not be required under 454 kg",
+   "guidance": "By highway or rail, a freight container with less than 454 kg (1,001 lb) aggregate gross weight of Table 2 materials in non-bulk packages does not need placards.",
+   "category": "placarding",
+   "kind": "exception",
+   "citation": "49 CFR 172.504(c)",
+   "source": {
+    "passage": "172.504(c)"
+   },
+   "excerpt": [
+    {
+     "text": "Except for bulk packagings and hazardous materials subject to § 172.505, when hazardous materials covered by table 2 of this section are transported by highway or rail, placards are not required on—"
+    },
+    {
+     "passage": "172.504(c)(1)",
+     "text": "A transport vehicle or freight container which contains less than 454 kg (1001 pounds) aggregate gross weight of hazardous materials covered by table 2 of paragraph (e) of this section; or"
+    }
+   ],
+   "verification_hint": "The limit is the aggregate gross weight of all Table 2 materials in the container, not this item alone.",
+   "conditions": [
+    {
+     "all": [
+      {
+       "field": "mode",
+       "operator": "=",
+       "value": "highway"
+      },
+      {
+       "field": "placard_table",
+       "operator": "=",
+       "value": "2"
+      },
+      {
+       "any": [
+        {
+         "field": "packaging",
+         "operator": "=",
+         "value": "non_bulk"
+        },
+        {
+         "field": "exceptions_ref",
+         "operator": "=",
+         "value": "None"
+        }
+       ]
+      },
+      {
+       "field": "quantity",
+       "operator": "<",
+       "value": 454,
+       "unit": "kg"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because class {hazard_class} is a Table 2 material, the mode is highway, and the declared quantity of {quantity} is under 454 kg."
+  },
+  {
+   "id": "placard-class-9",
+   "title": "CLASS 9 placard not required domestically",
+   "guidance": "A CLASS 9 placard is not required for domestic transportation, including the U.S. portion of an international move.",
+   "category": "placarding",
+   "kind": "exception",
+   "citation": "49 CFR 172.504(f)(9)",
+   "source": {
+    "passage": "172.504(f)(9)"
+   },
+   "excerpt": [
+    {
+     "text": "For Class 9, a CLASS 9 placard is not required for domestic transportation, including that portion of international transportation, defined in § 171.8 of this subchapter, which occurs within the United States."
+    },
+    {
+     "text": "However, a bulk packaging must be marked with the appropriate identification number on a CLASS 9 placard, an orange panel, or a white square-on-point display configuration as required by subpart D of this part."
+    }
+   ],
+   "verification_hint": "If a placard is displayed anyway, special provision 422 requires the CLASS 9 placard of §172.560.",
+   "conditions": [
+    {
+     "field": "hazard_class",
+     "operator": "=",
+     "value": "9"
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains",
+      "value": "smaller_cells"
+     }
+    }
+   ],
+   "trace": "Applies because {un_id} is a Class 9 material."
+  },
+  {
+   "id": "pkg-general",
+   "title": "No leakage and sound packaging",
+   "guidance": "Every package must be closed and maintained so there is no identifiable release of hazardous material under normal transportation conditions.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 173.24(b)",
+   "source": {
+    "passage": "173.24(b)"
+   },
+   "excerpt": [
+    {
+     "text": "Each package used for the shipment of hazardous materials under this subchapter shall be designed, constructed, maintained, filled, its contents so limited, and closed, so that under conditions normally incident to transportation—"
+    },
+    {
+     "passage": "173.24(b)(1)",
+     "text": "Except as otherwise provided in this subchapter, there will be no identifiable (without the use of instruments) release of hazardous materials to the environment;"
+    }
+   ],
+   "verification_hint": "Look for stains, odors, bulging, corrosion and damaged closures.",
+   "conditions": [],
+   "trace": "Applies to every package of hazardous material, including {un_id}."
+  },
+  {
+   "id": "pkg-nonbulk-liquid-pg2",
+   "title": "Authorized non-bulk packaging for a PG II liquid",
+   "guidance": "Only the non-bulk packagings listed in §173.202 may be used, tested at the Packing Group I or II performance level.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 173.202(a)",
+   "source": {
+    "passage": "173.202(a)"
+   },
+   "excerpt": [
+    {
+     "text": "When § 172.101 of this subchapter specifies that a liquid hazardous material be packaged under this section, only non-bulk packagings prescribed in this section may be used for its transportation."
+    },
+    {
+     "text": "Each packaging must conform to the general packaging requirements of subpart B of part 173, to the requirements of part 178 of this subchapter at the Packing Group I or II performance level (unless otherwise excepted), and to the particular requirements of the special provisions of column 7 of the § 172.101 table."
+    }
+   ],
+   "verification_hint": "Read the UN specification mark on the package; the letter X or Y shows a PG I or PG II performance level.",
+   "conditions": [
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "field": "nonbulk_ref",
+     "operator": "=",
+     "value": "202"
+    }
+   ],
+   "trace": "Applies because column 8B of the table row for {un_id} refers to §173.202 and the packaging is non-bulk."
+  },
+  {
+   "id": "pkg-cylinders-liquefied-gas",
+   "title": "Cylinder requirements for a liquefied compressed gas",
+   "guidance": "Cylinders must meet the filling and specification requirements of §173.304 and the general cylinder requirements of §173.301.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 173.304(a)",
+   "source": {
+    "passage": "173.304(a)"
+   },
+   "excerpt": [
+    {
+     "text": "Except as provided in § 171.23(a)(3) of this subchapter, a cylinder filled with a liquefied compressed gas (except gas in solution) must be offered for transportation in accordance with the requirements of this section and the general requirements in § 173.301 of this subpart."
+    }
+   ],
+   "verification_hint": "Check the cylinder specification marking, test date and valve protection.",
+   "conditions": [
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "field": "nonbulk_ref",
+     "operator": "=",
+     "value": "304"
+    }
+   ],
+   "trace": "Applies because column 8B of the table row for {un_id} refers to §173.304 and the packaging is non-bulk."
+  },
+  {
+   "id": "pkg-no-aluminum-receptacles",
+   "title": "No aluminum alloy UN pressure receptacles",
+   "guidance": "UN pressure receptacles made of aluminum alloy are not authorized for this material.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 172.102(c)(5), special provision N86",
+   "source": {
+    "section": "172.102",
+    "code": "N86"
+   },
+   "excerpt": [
+    {
+     "text": "UN pressure receptacles made of aluminum alloy are not authorized."
+    }
+   ],
+   "verification_hint": "“N” codes apply to non-bulk packagings only.",
+   "conditions": [
+    {
+     "field": "special_provisions",
+     "operator": "contains",
+     "value": "N86"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "non_bulk"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because special provision N86 is listed in column 7 of the table row for {un_id} and the packaging is non-bulk."
+  },
+  {
+   "id": "pkg-lithium",
+   "title": "Lithium battery packaging",
+   "guidance": "Batteries must be protected against short circuit and movement, in non-metallic inner packagings that fully enclose them, inside an outer packaging meeting the Packing Group II level.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 173.185(b)(1)",
+   "source": {
+    "passage": "173.185(b)(1)"
+   },
+   "excerpt": [
+    {
+     "text": "Each package offered for transportation containing lithium cells or batteries, including lithium cells or batteries packed with, or contained in, equipment, must meet all applicable requirements of subpart B of this part."
+    }
+   ],
+   "verification_hint": "Paragraph (b)(4) gives different conditions when batteries are contained in equipment.",
+   "conditions": [
+    {
+     "field": "nonbulk_ref",
+     "operator": "=",
+     "value": "185"
+    },
+    {
+     "not": {
+      "field": "declarations",
+      "operator": "contains_any",
+      "value": [
+       "smaller_cells",
+       "damaged_defective"
+      ]
+     }
+    }
+   ],
+   "trace": "Applies because column 8 of the table row for {un_id} refers to §173.185 and no smaller-cell or damaged-battery provision was declared."
+  },
+  {
+   "id": "pkg-lithium-smaller-cells",
+   "title": "Smaller cells exception claimed: verify size limits",
+   "guidance": "The exception applies only up to 20 Wh per lithium ion cell or 100 Wh per battery, and each battery must show its Watt-hour rating on the case.",
+   "category": "packaging",
+   "kind": "exception",
+   "citation": "49 CFR 173.185(c)(1)",
+   "source": {
+    "passage": "173.185(c)(1)"
+   },
+   "excerpt": [
+    {
+     "passage": "173.185(c)",
+     "text": "Other than as specifically stated below, a package containing lithium cells or batteries, or lithium cells or batteries packed with, or contained in, equipment, that meets the conditions of this paragraph is excepted from the requirements in subparts C through H of part 172 of this subchapter"
+    },
+    {
+     "passage": "173.185(c)(1)(i)",
+     "text": "The Watt-hour (Wh) rating may not exceed 20 Wh for a lithium ion cell or 100 Wh for a lithium ion battery."
+    }
+   ],
+   "verification_hint": "If the rating is higher or missing, the exception does not fit and the full requirements apply.",
+   "conditions": [
+    {
+     "field": "declarations",
+     "operator": "contains",
+     "value": "smaller_cells"
+    }
+   ],
+   "trace": "Applies because the shipment was declared under the smaller cells or batteries exception in §173.185(c)."
+  },
+  {
+   "id": "pkg-lithium-damaged",
+   "title": "Packaging for damaged or defective batteries",
+   "guidance": "Each cell or battery must be in its own non-metallic inner packaging, surrounded by non-combustible, non-conductive, absorbent cushioning, in an outer packaging at the Packing Group I level.",
+   "category": "packaging",
+   "kind": "requirement",
+   "citation": "49 CFR 173.185(f)",
+   "source": {
+    "passage": "173.185(f)"
+   },
+   "excerpt": [
+    {
+     "text": "Lithium cells or batteries that have been damaged or identified by the manufacturer as being defective for safety reasons, that have the potential of producing a dangerous evolution of heat, fire, or short circuit (e.g., those being returned to the manufacturer for safety reasons) may be transported by highway, rail or vessel only, and must be packaged as follows:"
+    }
+   ],
+   "verification_hint": "These batteries may move by highway, rail or vessel only. The outer package must be marked as paragraph (f)(4) requires.",
+   "conditions": [
+    {
+     "field": "declarations",
+     "operator": "contains",
+     "value": "damaged_defective"
+    }
+   ],
+   "trace": "Applies because the lithium batteries were declared as damaged or defective."
+  },
+  {
+   "id": "pkg-limited-quantity-eligibility",
+   "title": "Limited quantity claimed: verify eligibility",
+   "guidance": "For a Packing Group II flammable liquid, inner packagings may not exceed 1.0 L each, in a strong outer packaging, and the package may not exceed 30 kg gross weight.",
+   "category": "packaging",
+   "kind": "exception",
+   "citation": "49 CFR 173.150(b)",
+   "source": {
+    "passage": "173.150(b)"
+   },
+   "excerpt": [
+    {
+     "text": "Limited quantities of flammable liquids (Class 3) and combustible liquids are excepted from labeling requirements, unless the material is offered for transportation or transported by aircraft, and are excepted from the specification packaging requirements of this subchapter when packaged in combination packagings according to this paragraph."
+    },
+    {
+     "text": "A limited quantity package that conforms to the provisions of this section is not subject to the shipping paper requirements of subpart C of part 172 of this subchapter, unless the material meets the definition of a hazardous substance, hazardous waste, marine pollutant, or is offered for transportation and transported by aircraft or vessel"
+    },
+    {
+     "text": "Each package must conform to the packaging requirements of subpart B of this part and may not exceed 30 kg (66 pounds) gross weight."
+    },
+    {
+     "passage": "173.150(b)(2)",
+     "text": "For flammable liquids in Packing Group II, inner packagings not over 1.0 L (0.3 gallons) net capacity each, packed in a strong outer packaging."
+    }
+   ],
+   "verification_hint": "If eligible, hazard labels and placards are not required. A shipping paper is still required by vessel.",
+   "conditions": [
+    {
+     "field": "packaging",
+     "operator": "=",
+     "value": "limited_quantity"
+    },
+    {
+     "field": "exceptions_ref",
+     "operator": "=",
+     "value": "150"
+    }
+   ],
+   "trace": "Applies because the shipment was declared as a limited quantity and column 8A of the table row for {un_id} refers to §173.150."
+  },
+  {
+   "id": "pkg-limited-quantity-not-authorized",
+   "title": "No limited quantity exception for {un_id}",
+   "guidance": "Column 8A of the table row reads “None”, so no packaging exception such as limited quantity is authorized for this material.",
+   "category": "packaging",
+   "kind": "flag",
+   "citation": "49 CFR 172.101(i)(1)",
+   "source": {
+    "passage": "172.101(i)(1)"
+   },
+   "excerpt": [
+    {
+     "text": "A “None” in this column means no packaging exceptions are authorized, except as may be provided by special provisions in Column 7."
+    }
+   ],
+   "verification_hint": "Treat the shipment as fully regulated and check whether a special provision or special permit is being relied on.",
+   "conditions": [
+    {
+     "field": "packaging",
+     "operator": "=",
+     "value": "limited_quantity"
+    },
+    {
+     "field": "exceptions_ref",
+     "operator": "=",
+     "value": "None"
+    }
+   ],
+   "trace": "Applies because the shipment was declared as a limited quantity but column 8A of the table row for {un_id} reads “None”."
+  },
+  {
+   "id": "stow-category-a",
+   "title": "Stowage category A: on deck or under deck",
+   "guidance": "The material may be stowed on deck or under deck on a cargo vessel or a passenger vessel.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 172.101(k)(1)",
+   "source": {
+    "passage": "172.101(k)(1)"
+   },
+   "excerpt": [
+    {
+     "text": "Stowage category “A” means the material may be stowed “on deck” or “under deck” on a cargo vessel or on a passenger vessel."
+    }
+   ],
+   "verification_hint": "Compare with the stowage location on the dangerous cargo manifest.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "stowage_category",
+     "operator": "=",
+     "value": "A"
+    },
+    {
+     "not": {
+      "all": [
+       {
+        "field": "stowage_codes",
+        "operator": "contains",
+        "value": "156"
+       },
+       {
+        "field": "declarations",
+        "operator": "contains_any",
+        "value": [
+         "damaged_defective",
+         "disposal_recycling"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "trace": "Applies because column 10A of the table row for {un_id} gives vessel stowage category A."
+  },
+  {
+   "id": "stow-category-d",
+   "title": "Stowage category D: on deck only",
+   "guidance": "The material must be stowed on deck only, and is prohibited on passenger vessels carrying more than the limiting number of passengers.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 172.101(k)(4)",
+   "source": {
+    "passage": "172.101(k)(4)"
+   },
+   "excerpt": [
+    {
+     "text": "Stowage category “D” means the material must be stowed “on deck only” on a cargo vessel or on a passenger vessel carrying a number of passengers limited to not more than the larger of 25 passengers or one passenger per each 3 m of overall vessel length, but the material is prohibited on a passenger vessel in which the limiting number of passengers is exceeded."
+    }
+   ],
+   "verification_hint": "Compare with the stowage location on the dangerous cargo manifest.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "stowage_category",
+     "operator": "=",
+     "value": "D"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "!=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because column 10A of the table row for {un_id} gives vessel stowage category D."
+  },
+  {
+   "id": "stow-category-e",
+   "title": "Stowage category E: on deck or under deck, limited on passenger vessels",
+   "guidance": "The material may be stowed on deck or under deck, but is prohibited on passenger vessels carrying more than the limiting number of passengers.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 172.101(k)(5)",
+   "source": {
+    "passage": "172.101(k)(5)"
+   },
+   "excerpt": [
+    {
+     "text": "Stowage category “E” means the material may be stowed “on deck” or “under deck” on a cargo vessel or on a passenger vessel carrying a number of passengers limited to not more than the larger of 25 passengers, or one passenger per each 3 m of overall vessel length, but is prohibited from carriage on a passenger vessel in which the limiting number of passengers is exceeded."
+    }
+   ],
+   "verification_hint": "Compare with the stowage location on the dangerous cargo manifest.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "stowage_category",
+     "operator": "=",
+     "value": "E"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "!=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because column 10A of the table row for {un_id} gives vessel stowage category E."
+  },
+  {
+   "id": "stow-limited-quantity",
+   "title": "Limited quantity: stowage category A",
+   "guidance": "Limited quantities are allocated stowage category A and are not subject to the column 10B stowage codes.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 172.101(k)",
+   "source": {
+    "passage": "172.101(k)"
+   },
+   "excerpt": [
+    {
+     "text": "Hazardous materials offered for transportation as limited quantities are allocated stowage category A and are not subject to the stowage codes assigned by column 10B."
+    }
+   ],
+   "verification_hint": "Category A allows stowage on deck or under deck.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "all": [
+      {
+       "field": "packaging",
+       "operator": "=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "!=",
+       "value": "None"
+      }
+     ]
+    },
+    {
+     "field": "stowage_category",
+     "operator": "!=",
+     "value": "A"
+    }
+   ],
+   "trace": "Applies because the shipment was declared as a limited quantity moving by vessel, which replaces category {stowage_category} from the table row."
+  },
+  {
+   "id": "stow-lithium-on-deck",
+   "title": "Damaged, disposal or recycling lithium batteries: stowage category C",
+   "guidance": "For lithium batteries that are damaged or defective, or moving for disposal or recycling, stowage category C (on deck only) applies.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 176.84(b), code 156",
+   "source": {
+    "section": "176.84",
+    "code": "156"
+   },
+   "excerpt": [
+    {
+     "text": "For lithium batteries transported in accordance with § 173.185(f) or for purposes of disposal or recycling, stowage category C applies."
+    },
+    {
+     "passage": "172.101(k)(3)",
+     "text": "Stowage category “C” means the material must be stowed “on deck only” on a cargo vessel or on a passenger vessel."
+    }
+   ],
+   "verification_hint": "This replaces stowage category A shown in column 10A.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "stowage_codes",
+     "operator": "contains",
+     "value": "156"
+    },
+    {
+     "field": "declarations",
+     "operator": "contains_any",
+     "value": [
+      "damaged_defective",
+      "disposal_recycling"
+     ]
+    }
+   ],
+   "trace": "Applies because stowage code 156 is listed in column 10B for {un_id} and the batteries were declared as damaged/defective or for disposal or recycling."
+  },
+  {
+   "id": "stow-clear-of-living-quarters",
+   "title": "Stow clear of living quarters",
+   "guidance": "The material must be stowed clear of living quarters.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 176.84(b), code 40",
+   "source": {
+    "section": "176.84",
+    "code": "40"
+   },
+   "excerpt": [
+    {
+     "text": "Stow “clear of living quarters”."
+    }
+   ],
+   "verification_hint": "The quoted term is defined in §176.83.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    },
+    {
+     "field": "stowage_codes",
+     "operator": "contains",
+     "value": "40"
+    },
+    {
+     "any": [
+      {
+       "field": "packaging",
+       "operator": "!=",
+       "value": "limited_quantity"
+      },
+      {
+       "field": "exceptions_ref",
+       "operator": "=",
+       "value": "None"
+      }
+     ]
+    }
+   ],
+   "trace": "Applies because stowage code 40 is listed in column 10B of the table row for {un_id}."
+  },
+  {
+   "id": "stow-secure-packages",
+   "title": "Packages secured inside the container",
+   "guidance": "All packages in the freight container must be secured against shifting in any direction, with slack spaces filled.",
+   "category": "stowage",
+   "kind": "requirement",
+   "citation": "49 CFR 176.76(a)(2)",
+   "source": {
+    "passage": "176.76(a)(2)"
+   },
+   "excerpt": [
+    {
+     "text": "All packages in the transport vehicle or freight container must be secured to prevent shifting in any direction."
+    }
+   ],
+   "verification_hint": "Check blocking, bracing and dunnage when the container is opened.",
+   "conditions": [
+    {
+     "field": "mode",
+     "operator": "=",
+     "value": "vessel"
+    }
+   ],
+   "trace": "Applies because packages of {un_id} are carried in a freight container on board a vessel."
+  }
+ ]
+}

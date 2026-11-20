@@ -1,0 +1,195 @@
+{
+  "materials": [
+    {
+      "id": "un3480",
+      "un_id": "UN3480",
+      "proper_shipping_name": "Lithium ion batteries",
+      "placard": {
+        "name": "CLASS 9",
+        "table": "2"
+      },
+      "pih_zone": null,
+      "pih_special_provision": null,
+      "marine_pollutant": false,
+      "default_state": "solid",
+      "basic_description": "UN3480, Lithium ion batteries, 9",
+      "keywords": [
+        "lithium",
+        "li-ion",
+        "liion",
+        "battery",
+        "batteries",
+        "cells"
+      ],
+      "packaging_options": [
+        "non_bulk"
+      ],
+      "declaration_options": [
+        {
+          "id": "smaller_cells",
+          "label": "Smaller cells or batteries excepted under §173.185(c)"
+        },
+        {
+          "id": "damaged_defective",
+          "label": "Declared DAMAGED/DEFECTIVE (§173.185(f))"
+        },
+        {
+          "id": "disposal_recycling",
+          "label": "Declared for disposal or recycling"
+        }
+      ],
+      "not_covered": [
+        "Special provision 388 is shown verbatim under Exceptions & Special Cases but is not evaluated by the rules.",
+        "Special provisions A54 and A100 apply only to transportation by aircraft (§ 172.102(b)(2)); they are shown verbatim but not evaluated.",
+        "Lithium metal batteries (UN3090, UN3091) are not covered."
+      ]
+    },
+    {
+      "id": "un3481-contained",
+      "un_id": "UN3481",
+      "proper_shipping_name": "Lithium ion batteries contained in equipment",
+      "placard": {
+        "name": "CLASS 9",
+        "table": "2"
+      },
+      "pih_zone": null,
+      "pih_special_provision": null,
+      "marine_pollutant": false,
+      "default_state": "solid",
+      "basic_description": "UN3481, Lithium ion batteries contained in equipment, 9",
+      "keywords": [
+        "lithium",
+        "li-ion",
+        "liion",
+        "battery",
+        "batteries",
+        "equipment"
+      ],
+      "packaging_options": [
+        "non_bulk"
+      ],
+      "declaration_options": [
+        {
+          "id": "smaller_cells",
+          "label": "Smaller cells or batteries excepted under §173.185(c)"
+        },
+        {
+          "id": "damaged_defective",
+          "label": "Declared DAMAGED/DEFECTIVE (§173.185(f))"
+        },
+        {
+          "id": "disposal_recycling",
+          "label": "Declared for disposal or recycling"
+        }
+      ],
+      "not_covered": [
+        "Special provisions 181, 360 and 388 are shown verbatim under Exceptions & Special Cases but are not evaluated by the rules.",
+        "Special provision A54 applies only to transportation by aircraft (§ 172.102(b)(2)); it is shown verbatim but not evaluated.",
+        "Lithium metal batteries (UN3090, UN3091) are not covered."
+      ]
+    },
+    {
+      "id": "un3481-packed",
+      "un_id": "UN3481",
+      "proper_shipping_name": "Lithium ion batteries packed with equipment",
+      "placard": {
+        "name": "CLASS 9",
+        "table": "2"
+      },
+      "pih_zone": null,
+      "pih_special_provision": null,
+      "marine_pollutant": false,
+      "default_state": "solid",
+      "basic_description": "UN3481, Lithium ion batteries packed with equipment, 9",
+      "keywords": [
+        "lithium",
+        "li-ion",
+        "liion",
+        "battery",
+        "batteries",
+        "equipment"
+      ],
+      "packaging_options": [
+        "non_bulk"
+      ],
+      "declaration_options": [
+        {
+          "id": "smaller_cells",
+          "label": "Smaller cells or batteries excepted under §173.185(c)"
+        },
+        {
+          "id": "damaged_defective",
+          "label": "Declared DAMAGED/DEFECTIVE (§173.185(f))"
+        },
+        {
+          "id": "disposal_recycling",
+          "label": "Declared for disposal or recycling"
+        }
+      ],
+      "not_covered": [
+        "Special provisions 181, 360 and 388 are shown verbatim under Exceptions & Special Cases but are not evaluated by the rules.",
+        "Special provision A54 applies only to transportation by aircraft (§ 172.102(b)(2)); it is shown verbatim but not evaluated.",
+        "Lithium metal batteries (UN3090, UN3091) are not covered."
+      ]
+    },
+    {
+      "id": "un1203",
+      "un_id": "UN1203",
+      "proper_shipping_name": "Gasoline",
+      "placard": {
+        "name": "FLAMMABLE",
+        "table": "2"
+      },
+      "pih_zone": null,
+      "pih_special_provision": null,
+      "marine_pollutant": false,
+      "default_state": "liquid",
+      "basic_description": "UN1203, Gasoline, 3, PG II",
+      "keywords": [
+        "gasoline",
+        "petrol",
+        "motor spirit",
+        "fuel"
+      ],
+      "packaging_options": [
+        "non_bulk",
+        "limited_quantity"
+      ],
+      "declaration_options": [],
+      "not_covered": [
+        "Bulk packagings (portable tanks, IBCs) are not covered. Special provisions B1, B33, IB2 and T4 are shown verbatim but not evaluated.",
+        "Special provision 144 (underground storage tank residue) is shown verbatim but not evaluated.",
+        "Appendix B to § 172.101 lists “Gasoline, leaded”, which is not the same entry as “Gasoline”. Whether a specific product is a marine pollutant is not evaluated."
+      ]
+    },
+    {
+      "id": "un1017",
+      "un_id": "UN1017",
+      "proper_shipping_name": "Chlorine",
+      "placard": {
+        "name": "POISON GAS",
+        "table": "1"
+      },
+      "pih_zone": "B",
+      "pih_special_provision": "2",
+      "marine_pollutant": true,
+      "default_state": "gas",
+      "basic_description": "UN1017, Chlorine, 2.3 (5.1, 8)",
+      "keywords": [
+        "chlorine",
+        "cl2",
+        "poison gas",
+        "toxic gas"
+      ],
+      "packaging_options": [
+        "non_bulk",
+        "limited_quantity"
+      ],
+      "declaration_options": [],
+      "not_covered": [
+        "Stowage codes 51, 55, 62, 68, 89 and 90 are segregation requirements against other cargo. Multi-item segregation is not covered.",
+        "Bulk packagings (tank cars, portable tanks) are not covered. Special provisions B9, B14, T50 and TP19 are shown verbatim but not evaluated."
+      ]
+    }
+  ]
+}
