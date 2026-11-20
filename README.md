@@ -7,7 +7,7 @@ special cases with their conditions, and a PDF report of the inspection.
 
 **Every word shown as regulatory text is the eCFR text** (49 CFR as of
 2026-11-12), checked against two eCFR sources at build time and by hash at
-launch. See [docs/app-guide.md](docs/app-guide.md) (every screen and the architecture), [docs/audit/fidelity-audit.md](docs/audit/fidelity-audit.md),
+launch. See [docs/app-guide.md](docs/app-guide.md) (every screen and the architecture), [docs/HazScan-presentation.pptx](docs/HazScan-presentation.pptx) (18-slide deck), [docs/audit/fidelity-audit.md](docs/audit/fidelity-audit.md),
 [docs/test-cases.md](docs/test-cases.md) and [docs/edge-cases.md](docs/edge-cases.md).
 
 <p>
