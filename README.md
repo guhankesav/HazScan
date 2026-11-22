@@ -20,6 +20,10 @@ launch. See [docs/app-guide.md](docs/app-guide.md) (every screen and the archite
 review by a qualified instructor. Results are items to verify, not a compliance
 verdict. The regulation text governs.
 
+## Handover
+
+For the U.S. Coast Guard and CITAT: [docs/handover/HazScan-Handover.md](docs/handover/HazScan-Handover.md) (also as [PDF](docs/handover/HazScan-Handover.pdf) and [Word](docs/handover/HazScan-Handover.docx)): quick start, features, information used, testing, privacy, limits, troubleshooting, maintenance, decisions needed, resources, glossary and contacts.
+
 ## Authors
 
 - **Guhan Kesavasamy** — Lead Developer & Architect · [LinkedIn](https://www.linkedin.com/in/guhankesav) · [guhankesav@gmail.com](mailto:guhankesav@gmail.com)
