@@ -24,7 +24,7 @@ public struct RootView: View {
                 EntryView()
                 #endif
             }
-            if showingSplash && !DebugPreview.isActive {
+            if showingSplash && !previewActive {
                 SplashView(edition: model.store.edition)
                     .transition(.opacity)
                     .zIndex(1)
@@ -36,6 +36,16 @@ public struct RootView: View {
             }
         }
         .environment(model)
+    }
+
+    /// True when a debug build was launched with -preview; always false in
+    /// release builds, where DebugPreview is compiled out.
+    private var previewActive: Bool {
+        #if DEBUG
+        return DebugPreview.isActive
+        #else
+        return false
+        #endif
     }
 
     private func dismissSplash() {
