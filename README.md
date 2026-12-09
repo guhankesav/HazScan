@@ -6,7 +6,8 @@ verify, each with the regulation quoted word for word, the exceptions and
 special cases with their conditions, and a PDF report of the inspection.
 
 HazScan was built in Hacking for Defense (Lean Innovation Lab, Carnegie Mellon
-University) with the U.S. Coast Guard as mission partner. Inspectors check
+University) with the U.S. Coast Guard as mission partner, under the guidance of
+Kathleen H. Rice. Inspectors check
 declared hazmat against 49 CFR at the berth, often with little or no network,
 and a summary of the regulation can change its meaning. HazScan works fully
 offline and shows the regulation itself rather than a paraphrase.
@@ -26,8 +27,11 @@ The video does not show a network cut-off; offline operation rests on the code
 having no networking calls, which `PrivacyTests` checks (see
 [Architecture](#architecture)).
 
+**No iPhone?** HazScan runs in the free iPhone simulator on any Mac:
+[step-by-step guide](docs/run-in-simulator.md).
+
 <p>
-  <img src="docs/screenshots/tour/02-home.png" width="230" alt="Home screen with the Coast Guard banner and the covered materials">
+  <img src="docs/screenshots/tour/02-home.png" width="230" alt="Home screen with the HazScan banner and the covered materials">
   <img src="docs/screenshots/tour/07-checklist.png" width="230" alt="Checklist with exceptions and special cases">
   <img src="docs/screenshots/tour/08-checklist-item.png" width="230" alt="Checklist item with the regulation word for word">
 </p>
@@ -51,6 +55,7 @@ and have the differences reviewed before any field use.
 | What | Where |
 |---|---|
 | Demo video (2 min) | [docs/demo/HazScan-demo.mp4](docs/demo/HazScan-demo.mp4) |
+| Run the app on a Mac without an iPhone (simulator guide) | [docs/run-in-simulator.md](docs/run-in-simulator.md) |
 | Handover for the U.S. Coast Guard and CITAT: quick start, features, information used, testing, privacy, limits, troubleshooting, maintenance, decisions needed, glossary, contacts | [docs/handover/HazScan-Handover.md](docs/handover/HazScan-Handover.md) (also [PDF](docs/handover/HazScan-Handover.pdf) and [Word](docs/handover/HazScan-Handover.docx)) |
 | Every screen explained, and the architecture | [docs/app-guide.md](docs/app-guide.md) |
 | Test cases and latest results | [docs/test-cases.md](docs/test-cases.md), [docs/audit/test-results.txt](docs/audit/test-results.txt) |
@@ -58,16 +63,27 @@ and have the differences reviewed before any field use.
 | Fidelity audit of the regulation text | [docs/audit/fidelity-audit.md](docs/audit/fidelity-audit.md), [docs/audit/verify-report.json](docs/audit/verify-report.json) |
 | Sample PDF inspection report | [docs/sample-report.pdf](docs/sample-report.pdf) |
 | Presentation deck (18 slides) | [docs/HazScan-presentation.pptx](docs/HazScan-presentation.pptx) |
+| HazScan logo (PNG) and the script that draws it | [docs/brand/](docs/brand), [tools/make_logo.swift](tools/make_logo.swift) |
 | Source code | [HazScanApp/](HazScanApp), [HazScanKit/](HazScanKit) (see [Architecture](#architecture) and [Layout](#layout)) |
 | Rules, exceptions and regulation data | [HazScanKit/Sources/HazScanCore/Data/](HazScanKit/Sources/HazScanCore/Data) |
 | Tools to rebuild and verify the regulation text | [tools/](tools) (see [Changing the data](#changing-the-data)) |
 | What is needed before field use | [Before field use](#before-field-use) |
 
-## Authors
+## Team
 
 - **Guhan Kesavasamy** — Lead Developer & Architect · [LinkedIn](https://www.linkedin.com/in/guhankesav) · [guhankesav@gmail.com](mailto:guhankesav@gmail.com)
   Created HazScan in Hacking for Defense (Lean Innovation, Carnegie Mellon University), working with the U.S. Coast Guard on hazmat container inspection, and developed it further with funding from [Common Mission](https://commonmission.us).
-- **Contributors:** Eshwar, Harshitha, Susana
+- **Susana Peng** — Project Coordinator
+- **Eshwar Desetty** — Contributor
+- **Harshitha Pingala** — Contributor
+
+**Mission partner:** built under the guidance of **Kathleen H. Rice**, U.S. Coast Guard.
+
+**Course:** Hacking for Defense, Lean Innovation Lab, Carnegie Mellon University.
+Professor **J. David Riel**; Teaching Assistant **Hojun Jin**.
+
+With thanks to the Coast Guard inspectors and others who gave their time in
+beneficiary interviews.
 
 ## How it works
 
@@ -98,6 +114,10 @@ paper scanning.
 
 ## Run it
 
+No iPhone is needed: the app runs in the iPhone simulator that comes with
+Xcode. For a non-technical, step-by-step version of this section, see
+[docs/run-in-simulator.md](docs/run-in-simulator.md).
+
 Requires a Mac with Xcode 16 or later (the project file uses the Xcode 16
 format; the package needs Swift tools 5.9). The app targets iOS 17.0 and
 later, iPhone only, portrait. Last verified 2026-12-09 with Xcode 27.1 and an
@@ -105,7 +125,7 @@ iPhone 18 Pro simulator (iOS 27.1). No third-party dependencies.
 
 1. Open `HazScan.xcodeproj`.
 2. Select the **HazScan** scheme and an iPhone simulator.
-3. Press Run.
+3. Press Run (⌘R). The simulator opens with HazScan running.
 
 To run on a physical iPhone, set your own team under Signing & Capabilities
 (the project is set to automatic signing with the original developer's team)
@@ -155,6 +175,7 @@ HazScanKit/              Swift package
   Tests/                 XCTest: fidelity, rules, edge cases, whole Table, privacy, safety
 tools/build_corpus.py    Rebuilds corpus.json from the eCFR (HTML checked against XML)
 tools/verify_corpus.py   Independent check of corpus.json against the eCFR XML
+tools/make_logo.swift    Draws the HazScan logo and app icon
 docs/                    Guides, test and audit records, handover, screenshots, sample report
 ```
 
@@ -190,30 +211,28 @@ and the rule list, so the same input and edition always give the same output.
   changed rules reviewed. The verifier reads the edition date from
   `corpus.json`; `--offline` reuses the download cache in `tools/.cache/`.
 
-## Launch screen and the Coast Guard emblem
+## Logo and launch screen
 
-<img src="docs/screenshots/tour/01-launch.png" width="200" alt="Launch screen: Coast Guard emblem and name above the HazScan name">
+<img src="docs/screenshots/tour/01-launch.png" width="200" alt="Launch screen: the HazScan logo above the app name">
 
-The app opens with the Coast Guard emblem and "United States Coast Guard",
-then the app name. The emblem also appears on the home banner and the report
-header. It comes from the image set `USCGEmblem` in
-`HazScanApp/Assets.xcassets`; remove that image set and the app shows its own
-name only.
+The app opens with the HazScan logo and name. The logo also appears on the home
+banner, the report header and the app icon. It is the team's own design: a
+hazmat placard diamond holding a shipping container on the water, with a check
+mark, in the app's navy, blue and red.
 
-The emblem file is from the Coast Guard's
-[trademark page](https://www.uscg.mil/Community/trademark/). That page requires
-prior written approval before producing anything that displays Coast Guard
-brands, and federal law prohibits representing a product as Coast Guard
-endorsed or approved. The app was built for a Coast Guard sponsor, and this
-repository is currently public on GitHub. Written approval for the emblem has
-not yet been obtained: get it, or remove the `USCGEmblem` image set, before the
-app is given to anyone outside the project.
+The app does **not** use the U.S. Coast Guard emblem or any other Coast Guard
+mark, and it does not claim Coast Guard endorsement or approval.
+
+- Logo in the app: image set `HazScanLogo` (vector PDF) in
+  `HazScanApp/Assets.xcassets`
+- PNG copies for documents: [docs/brand/](docs/brand)
+- To change it, edit and run `swift tools/make_logo.swift` from the
+  repository root; it rewrites the logo, the PNGs and the app icon.
 
 ## Before field use
 
 - [ ] Every rule reviewed by an expert (for example a CITAT instructor)
 - [ ] Rules checked against worked training examples
-- [ ] Written Coast Guard approval for use of the emblem
 - [ ] Field trial with inspectors on a device (including gloves and sunlight)
 - [ ] Corpus rebuilt for the current eCFR edition and the changes reviewed
 - [ ] Distribution route decided (TestFlight, Coast Guard device management or other)

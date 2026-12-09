@@ -10,36 +10,37 @@ enum Brand {
     static let blue = Color(red: 0.00, green: 0.42, blue: 0.65)
     static let red = Color(red: 0.84, green: 0.16, blue: 0.15)
 
-    /// Name of the image set in the app's asset catalog. The emblem is not
-    /// shipped in the repository; see the README.
-    static let emblemAsset = "USCGEmblem"
+    /// Name of the HazScan logo image set in the app's asset catalog. The
+    /// logo is the team's own design (tools/make_logo.swift); the app does
+    /// not use the Coast Guard emblem.
+    static let logoAsset = "HazScanLogo"
 
-    static var hasEmblem: Bool {
+    static var hasLogo: Bool {
         #if canImport(UIKit)
-        return UIImage(named: emblemAsset) != nil
+        return UIImage(named: logoAsset) != nil
         #else
         return false
         #endif
     }
 }
 
-/// The Coast Guard emblem, shown only when the app bundle has the approved file.
-struct Emblem: View {
+/// The HazScan logo: a hazmat placard holding a shipping container on a wave,
+/// with a check badge.
+struct Logo: View {
     let size: CGFloat
 
     var body: some View {
-        if Brand.hasEmblem {
-            Image(Brand.emblemAsset, bundle: .main)
+        if Brand.hasLogo {
+            Image(Brand.logoAsset, bundle: .main)
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
-                .accessibilityLabel("United States Coast Guard emblem")
+                .accessibilityLabel("HazScan logo")
         }
     }
 }
 
-/// Shown briefly at launch: the Coast Guard emblem and name first, then the
-/// app name. Tap to skip.
+/// Shown briefly at launch: the HazScan logo and name. Tap to skip.
 struct SplashView: View {
     let edition: Edition
     @State private var appeared = false
@@ -51,29 +52,16 @@ struct SplashView: View {
 
             VStack(spacing: 0) {
                 Spacer()
-                if Brand.hasEmblem {
-                    Emblem(size: 190)
-                        .scaleEffect(appeared ? 1 : 0.85)
-                    Text("UNITED STATES\nCOAST GUARD")
-                        .font(.title2.weight(.heavy))
-                        .tracking(3)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(.white)
-                        .padding(.top, 22)
-                    Capsule()
-                        .fill(Brand.red)
-                        .frame(width: 72, height: 5)
-                        .padding(.vertical, 26)
-                }
+                Logo(size: 200)
+                    .scaleEffect(appeared ? 1 : 0.85)
+                    .padding(.bottom, 28)
                 Text("HazScan")
-                    .font(.system(size: Brand.hasEmblem ? 40 : 54, weight: .heavy, design: .rounded))
+                    .font(.system(size: 54, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
-                if !Brand.hasEmblem {
-                    Capsule()
-                        .fill(Brand.red)
-                        .frame(width: 72, height: 5)
-                        .padding(.top, 14)
-                }
+                Capsule()
+                    .fill(Brand.red)
+                    .frame(width: 72, height: 5)
+                    .padding(.top, 14)
                 Text("Hazardous materials inspection reference")
                     .font(.headline)
                     .foregroundStyle(.white.opacity(0.9))
@@ -104,14 +92,8 @@ struct SplashView: View {
 struct BrandHeader: View {
     var body: some View {
         HStack(spacing: 14) {
-            Emblem(size: 56)
+            Logo(size: 64)
             VStack(alignment: .leading, spacing: 2) {
-                if Brand.hasEmblem {
-                    Text("UNITED STATES COAST GUARD")
-                        .font(.caption.weight(.heavy))
-                        .tracking(1.2)
-                        .opacity(0.85)
-                }
                 Text("Hazmat inspection")
                     .font(.title3.weight(.heavy))
                 Text("49 CFR requirements to verify")

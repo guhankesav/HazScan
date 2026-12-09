@@ -6,8 +6,14 @@ HazScan lists the 49 CFR requirements to verify, quoting the regulation word
 for word, shows the exceptions and special cases with their conditions, and
 produces a PDF report.
 
-Lead Developer & Architect: **Guhan Kesavasamy**. Contributors: Eshwar,
-Harshitha, Susana.
+Lead Developer & Architect: **Guhan Kesavasamy**. Project Coordinator: **Susana Peng**.
+Contributors: **Eshwar Desetty** and **Harshitha Pingala**. Course: Hacking for
+Defense, Lean Innovation Lab, Carnegie Mellon University, with Professor
+**J. David Riel** and Teaching Assistant **Hojun Jin**. Under the guidance of
+**Kathleen H. Rice**, U.S. Coast Guard mission partner.
+
+**No iPhone?** Every screen below can be tried in the free iPhone simulator on
+a Mac: see [run-in-simulator.md](run-in-simulator.md).
 
 ---
 
@@ -38,7 +44,8 @@ then `python3 tools/verify_corpus.py` and `swift test`. Full procedure:
 
 <img src="screenshots/tour/01-launch.png" width="260">
 
-Coast Guard emblem, app name, and the regulation edition the app uses.
+HazScan logo, app name, and the regulation edition the app uses. The logo
+is the team's own design; the app does not use Coast Guard marks.
 Shown for two seconds; a tap skips it.
 
 ### 2.2 Home
@@ -194,14 +201,14 @@ them; "Clear this session now" clears them at once.
 <img src="screenshots/tour/19-about.png" width="260">
 
 What HazScan is, its coverage and limits (including "Covers 49 CFR only.
-The IMDG Code is not included", added after this screenshot), and the
-edition.
+The IMDG Code is not included"), and the edition.
 
 ### 2.20 Credits and contact
 
 <img src="screenshots/tour/20-credits.png" width="260">
 
-Developer, contributors and contact.
+Lead developer, contributors (full names), the guidance of Kathleen H. Rice,
+the course professor and teaching assistant, and contact.
 
 ---
 

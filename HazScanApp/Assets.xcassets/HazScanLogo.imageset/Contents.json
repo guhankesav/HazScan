@@ -1,6 +1,6 @@
 {
   "images" : [
-    { "filename" : "USCG-EMBLEM.svg", "idiom" : "universal" }
+    { "filename" : "HazScanLogo.pdf", "idiom" : "universal" }
   ],
   "info" : { "author" : "xcode", "version" : 1 },
   "properties" : { "preserves-vector-representation" : true }

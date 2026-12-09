@@ -373,8 +373,17 @@ struct AboutView: View {
                     .id("credits")
                 }
                 Section("Contributors") {
+                    LabeledContent(Credits.coordinatorName, value: Credits.coordinatorRole)
                     ForEach(Credits.contributors, id: \.self) { name in
                         LabeledContent(name, value: Credits.contributorRole)
+                    }
+                }
+                Section("Under the guidance of") {
+                    LabeledContent(Credits.guidanceName, value: Credits.guidanceRole)
+                }
+                Section("Hacking for Defense, Carnegie Mellon University") {
+                    ForEach(Credits.course, id: \.0) { person in
+                        LabeledContent(person.0, value: person.1)
                     }
                 }
                 Section("Contact") {

@@ -9,6 +9,14 @@ enum Credits {
     static let linkedInHandle = "guhankesav"
     static let linkedIn = URL(string: "https://www.linkedin.com/in/guhankesav")
 
-    static let contributors = ["Eshwar", "Harshitha", "Susana"]
+    static let coordinatorName = "Susana Peng"
+    static let coordinatorRole = "Project Coordinator"
+
+    static let contributors = ["Eshwar Desetty", "Harshitha Pingala"]
     static let contributorRole = "Contributor"
+
+    static let guidanceName = "Kathleen H. Rice"
+    static let guidanceRole = "U.S. Coast Guard mission partner"
+
+    static let course = [("J. David Riel", "Professor"), ("Hojun Jin", "Teaching Assistant")]
 }

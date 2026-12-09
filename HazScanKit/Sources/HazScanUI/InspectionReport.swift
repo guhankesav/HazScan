@@ -270,13 +270,10 @@ private final class Canvas {
         UIRectFill(CGRect(x: 0, y: band.maxY, width: Layout.page.width, height: 4))
 
         var x = Layout.margin
-        if let emblem = UIImage(named: Brand.emblemAsset) {
-            // Keep the emblem's own proportions.
-            let height: CGFloat = 64
-            let width = height * emblem.size.width / max(emblem.size.height, 1)
-            emblem.draw(in: CGRect(x: x, y: 20, width: width, height: height))
-            x += width + 14
-            draw("UNITED STATES COAST GUARD", Fonts.caption, UIColor(white: 1, alpha: 0.85), at: CGPoint(x: x, y: 24), width: 300)
+        if let logo = UIImage(named: Brand.logoAsset) {
+            let side: CGFloat = 68
+            logo.draw(in: CGRect(x: x, y: 18, width: side, height: side))
+            x += side + 14
         }
         draw("Hazardous Materials Inspection Report", Fonts.title, .white, at: CGPoint(x: x, y: 38), width: 360)
         draw("HazScan", Fonts.bodyBold, UIColor(white: 1, alpha: 0.85), at: CGPoint(x: x, y: 66), width: 300)

@@ -3,7 +3,8 @@
 **For:** U.S. Coast Guard sponsor and CITAT trainers  
 **Date:** 22 November 2026 (updated 9 December 2026)  
 **Regulation edition used:** 49 CFR, eCFR as of 2026-11-12 (confirmed current on 22 November 2026; § 172.101 amended in the eCFR on 2 December 2026, see 4.1)  
-**Prepared by:** Guhan Kesavasamy, Lead Developer & Architect, with Eshwar, Harshitha and Susana
+**Prepared by:** Guhan Kesavasamy, Lead Developer & Architect, with Eshwar Desetty, Harshitha Pingala and Susana Peng  
+**Under the guidance of:** Kathleen H. Rice, U.S. Coast Guard mission partner
 
 ---
 
@@ -27,9 +28,8 @@ cases with every condition, and produces a PDF report.
 | Testing | 83 automated tests (81 pass, 2 reported as incomplete; re-run 9 December 2026 with the same result) and 17,219 independent checks against the eCFR (0 failures, 19 November 2026) |
 
 **Status:** a working prototype. It is **not yet approved for field use**.
-Three things are needed before field use (section 11): CITAT review of the
-rules and examples, a field trial with inspectors, and written Coast Guard
-approval for the use of the emblem. Before operational deployment the
+Two things are needed before field use (section 11): CITAT review of the
+rules and examples, and a field trial with inspectors. Before operational deployment the
 regulation data must also be rebuilt for the current eCFR edition (4.1), and
 the Coast Guard must decide distribution and ownership (section 11).
 
@@ -67,6 +67,25 @@ regulation text governs, and the inspector decides.
   <img src="../screenshots/tour/08-checklist-item.png" width="170" alt="Checklist item with the regulation word for word">
   <img src="../screenshots/tour/17-report.png" width="170" alt="Report">
 </p>
+
+### Trying HazScan without an iPhone
+
+HazScan runs in the free iPhone simulator that comes with Apple's Xcode, on
+any Mac. No iPhone and no Apple developer account are needed.
+
+1. Install **Xcode** (version 16 or later) from the Mac App Store and open it
+   once. If asked, install the **iOS** platform (or later: Xcode > Settings >
+   Components).
+2. Download the code from `https://github.com/guhankesav/HazScan`
+   (green **Code** button > **Download ZIP**) and unzip it.
+3. Double-click **`HazScan.xcodeproj`**, pick any **iPhone** simulator in the
+   device menu at the top of the Xcode window, and press **Run** (the triangle Play button, or Command-R).
+4. After a few minutes a virtual iPhone opens with HazScan. Click to tap,
+   drag to scroll, and type with the Mac keyboard.
+
+The full guide, with troubleshooting, is `docs/run-in-simulator.md`. Without
+a Mac (for example on Windows), watch the 2-minute demo video
+`docs/demo/HazScan-demo.mp4` and read `docs/app-guide.md`.
 
 **Reading the labels**
 
@@ -304,26 +323,29 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
   procedure, including the tests that pin the edition on purpose, is in
   "Changing the data" in `README.md`.
 - **Installing:** HazScan currently runs from Xcode 16 or later on a Mac
-  (simulator or a connected iPhone, iOS 17 or later); see "Run it" in
-  `README.md`. Distribution to inspectors (TestFlight or a Coast Guard
+  (in the iPhone simulator, or on a connected iPhone with iOS 17 or later);
+  see "Trying HazScan without an iPhone" in section 2,
+  `docs/run-in-simulator.md` and "Run it" in `README.md`. Distribution to inspectors (TestFlight or a Coast Guard
   device management system) is a next step.
-- **Source code and documentation:** private repository
-  `github.com/guhankesav/HazScan`; access on request to the developer.
+- **Source code and documentation:** repository
+  `github.com/guhankesav/HazScan` (currently public).
 
 ---
 
 ## 11. Decisions needed from the Coast Guard
 
-1. **Written approval for the Coast Guard emblem.** The app shows the emblem
-   on the launch screen, home banner and report. The Coast Guard trademark
-   policy requires prior written approval; without it the emblem must be
-   removed (HazScan then shows its own name only).
-2. **CITAT review** of the items in section 6.3 before any field use,
+1. **CITAT review** of the items in section 6.3 before any field use,
    including the changes from the next regulation rebuild (4.1).
-3. **Field trial:** which unit, how many inspectors, and when.
-4. **Distribution:** TestFlight, Coast Guard device management, or another route.
-5. **Ownership and maintenance** after handover: who updates the regulation
+2. **Field trial:** which unit, how many inspectors, and when.
+3. **Distribution:** TestFlight, Coast Guard device management, or another route.
+4. **Ownership and maintenance** after handover: who updates the regulation
    data, and how often.
+
+HazScan uses its own logo (a hazmat placard with a shipping container and a
+check mark). It does not use the Coast Guard emblem or other Coast Guard marks,
+and it does not claim Coast Guard endorsement. (Earlier versions showed the
+emblem and listed written approval for it as a decision; the emblem has been
+removed instead.)
 
 ---
 
@@ -331,8 +353,12 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
 
 - **eCFR**, Office of the Federal Register: `https://www.ecfr.gov`
   (versioner and renderer APIs, edition 2026-11-12).
+- **Kathleen H. Rice**, U.S. Coast Guard mission partner, under whose guidance
+  HazScan was built.
 - **U.S. Coast Guard** inspectors and staff who explained container inspection.
-- **Hacking for Defense (Lean Innovation, Carnegie Mellon University).**
+- **Hacking for Defense (Lean Innovation, Carnegie Mellon University)**:
+  Professor J. David Riel and Teaching Assistant Hojun Jin.
+- **Interviewees** in the Coast Guard and beyond who gave their time.
 - **Common Mission** (`https://commonmission.us`), funding.
 - **CITAT**, the Coast Guard Container Inspection Training and Assist Team, for review.
 - Built with Apple Xcode, Swift and SwiftUI; regulation tools in Python.
@@ -363,7 +389,9 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
 | Role | Name | Contact |
 |---|---|---|
 | Lead Developer & Architect | Guhan Kesavasamy | guhankesav@gmail.com · linkedin.com/in/guhankesav |
-| Contributors | Eshwar, Harshitha, Susana | via the lead developer |
+| Project Coordinator | Susana Peng | via the lead developer |
+| Contributors | Eshwar Desetty, Harshitha Pingala | via the lead developer |
+| Guidance | Kathleen H. Rice, U.S. Coast Guard mission partner | |
 
 ---
 
@@ -371,6 +399,8 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
 
 | Document | Contents |
 |---|---|
+| `docs/run-in-simulator.md` | Running HazScan on a Mac without an iPhone |
+| `docs/demo/HazScan-demo.mp4` | 2-minute demo video |
 | `docs/app-guide.md` | Every screen with a screenshot and explanation; architecture |
 | `docs/HazScan-presentation.pptx` | Presentation deck |
 | `docs/edge-cases.md` | Edge-case examples and questions for validators |
