@@ -12,7 +12,10 @@ On a Mac, use [run-in-simulator.md](run-in-simulator.md) instead.
 ## For testers: using the link
 
 **You need:** a Windows laptop with Chrome or Edge, an internet connection,
-and the HazScan link from the team (see [Contacts](#contacts) below).
+and the HazScan link: the web address (for example
+`https://appetize.io/app/...`) that the team gets when it uploads the app to
+Appetize, as described in the second half of this guide. Ask the team for it
+(see [Contacts](#contacts) below).
 
 1. Open the HazScan link in **Chrome** or **Edge**.
 2. Click **Tap to play**. After a few seconds an iPhone appears in the page
@@ -67,6 +70,11 @@ the whole app.
 
 Do this once, and again after any change to the app.
 
+**Ready-made build:** the handover version is already built. Download
+[HazScan-simulator.zip](https://github.com/guhankesav/HazScan/releases/download/v1.0-handover/HazScan-simulator.zip) from the
+[v1.0-handover release](https://github.com/guhankesav/HazScan/releases/tag/v1.0-handover)
+and go straight to step 2. Build it yourself only after changing the app.
+
 **1. Build the app for the simulator (on a Mac with Xcode)**, from the
 repository root:
 
@@ -84,8 +92,8 @@ Intel and Apple-silicon simulators. The `build/` folder is ignored by Git.
 **2. Upload it to Appetize**
 
 1. Sign in at <https://appetize.io> (a free account is enough to start).
-2. Choose **Upload**, select `HazScan-simulator.zip`, and choose **iOS** if
-   asked.
+2. Choose **Upload**, select `HazScan-simulator.zip` (downloaded from the
+   release or built in step 1), and choose **iOS** if asked.
 3. In the app's settings, pick an iPhone model and iOS 17 or later.
 4. Copy the **public link** and send it to testers. To update the app later,
    upload the new zip to the same app so the link stays the same.

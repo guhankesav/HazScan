@@ -58,6 +58,7 @@ and have the differences reviewed before any field use.
 | Demo video (2 min) | [docs/demo/HazScan-demo.mp4](docs/demo/HazScan-demo.mp4) |
 | Run the app on a Mac without an iPhone (simulator guide) | [docs/run-in-simulator.md](docs/run-in-simulator.md) |
 | Try the app on a Windows laptop, in a web browser | [docs/try-on-windows.md](docs/try-on-windows.md) |
+| Ready-made simulator build of the app (for Appetize or a Mac simulator) | [HazScan-simulator.zip](https://github.com/guhankesav/HazScan/releases/download/v1.0-handover/HazScan-simulator.zip) in the [v1.0-handover release](https://github.com/guhankesav/HazScan/releases/tag/v1.0-handover) |
 | Handover for the U.S. Coast Guard and CITAT: quick start, features, information used, testing, privacy, limits, troubleshooting, maintenance, decisions needed, glossary, contacts | [docs/handover/HazScan-Handover.md](docs/handover/HazScan-Handover.md) (also [PDF](docs/handover/HazScan-Handover.pdf) and [Word](docs/handover/HazScan-Handover.docx)) |
 | Every screen explained, and the architecture | [docs/app-guide.md](docs/app-guide.md) |
 | Test cases and latest results | [docs/test-cases.md](docs/test-cases.md), [docs/audit/test-results.txt](docs/audit/test-results.txt) |
