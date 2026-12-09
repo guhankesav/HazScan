@@ -117,6 +117,9 @@ struct BrandHeader: View {
                 Text("49 CFR requirements to verify")
                     .font(.subheadline)
                     .opacity(0.85)
+                Text("Covers 49 CFR only. IMDG Code not included.")
+                    .font(.caption.weight(.semibold))
+                    .opacity(0.75)
             }
             Spacer(minLength: 0)
         }

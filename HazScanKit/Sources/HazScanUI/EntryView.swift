@@ -349,6 +349,7 @@ struct AboutView: View {
                     Label("All \(model.store.tableMaterials.count) entries of the Hazardous Materials Table with an identification number.", systemImage: "shippingbox.fill")
                     Label("Reviewed checklists for \(model.store.materials.count) entries (lithium ion batteries, gasoline, chlorine); \(model.store.rules.count) rules, pending review by a qualified instructor. Other entries get a checklist generated from the Table.", systemImage: "list.bullet.clipboard.fill")
                     Label("Results are items to verify, not a compliance verdict. The regulation text governs.", systemImage: "checkmark.seal.fill")
+                    Label("Covers 49 CFR only. The IMDG Code is not included; check it separately for international vessel shipments.", systemImage: "globe")
                     Label("Not covered: segregation between different cargoes, bulk packagings, undeclared hazmat.", systemImage: "exclamationmark.triangle.fill")
                 }
                 Section("Edition") {

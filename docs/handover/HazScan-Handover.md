@@ -1,8 +1,8 @@
 # HazScan — Handover
 
 **For:** U.S. Coast Guard sponsor and CITAT trainers  
-**Date:** 22 November 2026  
-**Regulation edition used:** 49 CFR, eCFR as of 2026-11-12 (confirmed current on 22 November 2026)  
+**Date:** 22 November 2026 (updated 9 December 2026)  
+**Regulation edition used:** 49 CFR, eCFR as of 2026-11-12 (confirmed current on 22 November 2026; § 172.101 amended in the eCFR on 2 December 2026, see 4.1)  
 **Prepared by:** Guhan Kesavasamy, Lead Developer & Architect, with Eshwar, Harshitha and Susana
 
 ---
@@ -18,18 +18,20 @@ cases with every condition, and produces a PDF report.
 | | |
 |---|---|
 | Coverage | All **2,480** entries of the Hazardous Materials Table (49 CFR 172.101) that have an identification number |
-| Reviewed checklists | 5 entries: UN3480 and UN3481 (two rows) lithium ion batteries, UN1203 gasoline, UN1017 chlorine |
+| Reviewed checklists | 5 entries (4 materials): UN3480 and UN3481 (two rows) lithium ion batteries, UN1203 gasoline, UN1017 chlorine. Reviewed against the text by the developers; CITAT review pending |
 | Other entries | Checklist generated from the entry's own Table columns, quoting exact text, marked "not reviewed by an instructor" |
 | Regulation text | 146 sections of Parts 171, 172, 173 and 176 (12,212 passages), from the eCFR |
 | Network | None. Everything is on the phone |
 | AI or language model | None. Results come from fixed rules over the bundled regulation |
 | Inspection data stored | None. Kept in memory for the session only |
-| Testing | 83 automated tests (81 pass, 2 reported as incomplete) and 17,219 independent checks against the eCFR (0 failures) |
+| Testing | 83 automated tests (81 pass, 2 reported as incomplete; re-run 9 December 2026 with the same result) and 17,219 independent checks against the eCFR (0 failures, 19 November 2026) |
 
 **Status:** a working prototype. It is **not yet approved for field use**.
-Three things are needed first (section 11): CITAT review of the rules and
-examples, a field trial with inspectors, and written Coast Guard approval for
-the use of the emblem.
+Three things are needed before field use (section 11): CITAT review of the
+rules and examples, a field trial with inspectors, and written Coast Guard
+approval for the use of the emblem. Before operational deployment the
+regulation data must also be rebuilt for the current eCFR edition (4.1), and
+the Coast Guard must decide distribution and ownership (section 11).
 
 **What HazScan is not:** a compliance verdict. It lists items to verify. The
 regulation text governs, and the inspector decides.
@@ -73,9 +75,13 @@ regulation text governs, and the inspector decides.
 | Bold text with a blue bar | The regulation, copied word for word |
 | Grey box "Inspector guidance — not regulatory text" | HazScan's own explanation |
 | Needs your check | The inputs could not settle a condition (for example a weight limit when the quantity is in litres) |
-| Applicability not determined | An exception that may apply; check every listed condition |
-| Not available by vessel under the cited text | The regulation itself limits this exception to other modes; the limiting words are quoted |
-| Reviewed checklist | The rules for this entry were reviewed by the developers; other entries are generated from the Table |
+| Not determined (badge) | Applicability not determined: an exception that may apply; check every listed condition |
+| Not by vessel (badge) | Not available by vessel under the cited text: the regulation itself limits this exception to other modes; the limiting words are quoted |
+| 8A: None (badge) | Column 8A of the Table reads "None": no packaging exceptions |
+| Reviewed checklist | The rules for this entry were reviewed by the developers (CITAT review pending); other entries are generated from the Table |
+
+Badges on the cards are short; the detail view and VoiceOver give the full
+wording.
 
 ---
 
@@ -110,13 +116,19 @@ All regulatory text comes from the **Electronic Code of Federal Regulations
 22 November 2026 this was still the latest issue of Title 49, with no changes
 to Parts 171, 172, 173 or 176 since that date.
 
+**Update, 9 December 2026:** the eCFR now lists a substantive amendment to
+§ 172.101 (the section that holds the Hazardous Materials Table), and to
+§§ 171.8 and 173.29 (not bundled), issued 2 December 2026. The bundled text
+is therefore no longer the latest edition. The regulation data must be
+rebuilt and the changes reviewed (section 10) before any field use.
+
 ### 4.2 What is bundled
 
 | Part | Sections |
 |---|---|
 | 171 | § 171.4 (marine pollutants) |
 | 172 | § 172.101 in full (the Table, Appendix A, Appendix B), § 172.102 in full (special provisions), shipping papers (§§ 172.201–172.204), marking (§§ 172.301, .302, .312, .313, .315, .322), labeling (§ 172.400), placarding (§§ 172.500, .504), emergency response (§ 172.604) |
-| 173 | § 173.24 and every § 173 section referenced in Columns 8A, 8B or 8C of any Table row (122 sections) |
+| 173 | § 173.24 and every § 173 section referenced in Columns 8A, 8B or 8C of any Table row (123 Part 173 sections in all) |
 | 176 | §§ 176.24, .27, .30, .63, .76 and § 176.84 in full (stowage codes) |
 
 ### 4.3 How the text is checked
@@ -177,7 +189,7 @@ to Parts 171, 172, 173 or 176 since that date.
 
 ## 6. Testing
 
-### 6.1 Results (22 November 2026)
+### 6.1 Results (22 November 2026; automated tests re-run 9 December 2026, same result)
 
 | Suite | Tests | What it proves |
 |---|---|---|
@@ -251,9 +263,12 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
 - **Not yet reviewed by CITAT.** Rules, excerpts and exception conditions were
   reviewed against the text by the developers only.
 - **Generated checklists** for 2,475 entries are not reviewed.
-- **Not covered:** segregation between different hazmat in one container;
-  comparison with the IMDG Code; bulk packaging; air and rail; undeclared
-  hazmat; reading the shipping paper by camera.
+- **Not covered:** the IMDG Code (HazScan covers 49 CFR only; the app says
+  so on the home banner and the About screen); segregation between different
+  hazmat in one container; bulk packaging; air and rail; undeclared hazmat;
+  reading the shipping paper by camera.
+- **Edition:** the bundled text is eCFR 2026-11-12; § 172.101 has since been
+  amended (4.1). A rebuild is needed.
 - **Modes:** vessel and highway only.
 - **Figures** (marks, formulas) are not reproduced; HazScan links to them on the eCFR.
 - **Highlighting** is automatic; it can miss or over-mark a phrase, but it
@@ -285,9 +300,12 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
   for the new eCFR date, runs the independent check and all tests, and issues
   a new build. Any quoted text or citation that changed fails a test, so a
   change cannot slip through unnoticed. Recommended at least quarterly and
-  after any Federal Register amendment to Parts 171–176.
-- **Installing:** HazScan currently runs from Xcode on a Mac (simulator or a
-  connected iPhone). Distribution to inspectors (TestFlight or a Coast Guard
+  after any Federal Register amendment to Parts 171–176. The step-by-step
+  procedure, including the tests that pin the edition on purpose, is in
+  "Changing the data" in `README.md`.
+- **Installing:** HazScan currently runs from Xcode 16 or later on a Mac
+  (simulator or a connected iPhone, iOS 17 or later); see "Run it" in
+  `README.md`. Distribution to inspectors (TestFlight or a Coast Guard
   device management system) is a next step.
 - **Source code and documentation:** private repository
   `github.com/guhankesav/HazScan`; access on request to the developer.
@@ -300,7 +318,8 @@ Details: `docs/edge-cases.md`, `docs/test-cases.md`, `docs/audit/fidelity-audit.
    on the launch screen, home banner and report. The Coast Guard trademark
    policy requires prior written approval; without it the emblem must be
    removed (HazScan then shows its own name only).
-2. **CITAT review** of the items in section 6.3 before any field use.
+2. **CITAT review** of the items in section 6.3 before any field use,
+   including the changes from the next regulation rebuild (4.1).
 3. **Field trial:** which unit, how many inspectors, and when.
 4. **Distribution:** TestFlight, Coast Guard device management, or another route.
 5. **Ownership and maintenance** after handover: who updates the regulation

@@ -278,6 +278,8 @@ struct Badge: View {
     var body: some View {
         Text(text.uppercased())
             .font(.caption.weight(.heavy))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .foregroundStyle(.white)
@@ -397,7 +399,8 @@ private struct AppendixSection: View {
                         HStack(spacing: 6) {
                             Badge(text: entry.match == .identical ? "Same name" : "Related name, not the same entry",
                                   color: entry.match == .identical ? Brand.blue : .orange)
-                            Badge(text: "Applicability not determined", color: .orange)
+                            Badge(text: "Not determined", color: .orange)
+                                .accessibilityLabel("Applicability not determined")
                         }
                         Text(entry.citation).font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(Color.accentColor)
                         if let header = entry.header?.cells, let cells = entry.row.cells {

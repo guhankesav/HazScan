@@ -1,8 +1,10 @@
 # Source-to-screen fidelity audit
 
-Edition: 49 CFR, eCFR as of **2026-11-12** (latest issue at build time).
-Run: 2026-11-19. Result: **73 tests passed, 0 failed, 2 incomplete (skipped
-with reason); verifier 1,502 checks, 0 failures against a fresh download.**
+Edition: 49 CFR, eCFR as of **2026-11-12** (latest issue at build time;
+§ 172.101 was amended in the eCFR issue of 2026-12-02, so a rebuild is due).
+Run: 2026-11-19, after whole-Table coverage. Result: **83 tests: 81 passed,
+0 failed, 2 incomplete (skipped with reason); verifier 17,219 checks, 0
+failures against a fresh download.**
 
 ## How text gets from the eCFR to the screen
 
@@ -44,7 +46,7 @@ slash (U+2044) is written back as the XML's "/".
 ## Whole Table (added 2026-11-19)
 
 All 2,480 rows of the Table with an identification number can be inspected.
-Rows other than the four reviewed materials get a checklist generated from
+Rows other than the five reviewed entries (four materials) get a checklist generated from
 their columns; each item quotes the cited passage word for word and is
 labelled "not reviewed by an instructor". Source irregularities found and
 handled without changing the text:

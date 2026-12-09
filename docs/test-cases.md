@@ -4,9 +4,9 @@ Automated tests in `HazScanKit/Tests/HazScanCoreTests`, plus the
 independent corpus verifier `tools/verify_corpus.py`. Run with
 `cd HazScanKit && swift test` and `python3 tools/verify_corpus.py`.
 
-**Latest run (2026-11-19):** 83 tests, **81 passed, 0 failed, 2 skipped as
-incomplete**. Verifier against a fresh eCFR download: **17,219 checks, 0
-failures**.
+**Latest run (2026-11-19, re-run 2026-12-09 with the same result):** 83
+tests, **81 passed, 0 failed, 2 skipped as incomplete**. Verifier against a
+fresh eCFR download (2026-11-19): **17,219 checks, 0 failures**.
 
 ## 0. Whole Table (AllRowsTests, 8)
 
@@ -19,13 +19,15 @@ failures**.
 | testEveryChecklistOfEveryRowIsWordForWord | Every item of every row, both modes, every packaging choice (40,000+ items): exact text, computed citation |
 | testGeneratedItemsFollowTheColumns | 8B, 10A, 10B items; placard choice when a class matches several rows |
 | testDerivedValuesComeFromTheText | Inhalation zone from SP 1–4, marine pollutant from Appendix B |
-| testSearchFindsAnyRow | Search by UN/NA/ID number finds the row | Per-test results: `docs/audit/test-results.txt`.
+| testSearchFindsAnyRow | Search by UN/NA/ID number finds the row |
+
+Per-test results: `docs/audit/test-results.txt`.
 
 ## 1. Source fidelity (FidelityTests, 20)
 
 | Test | What it proves |
 |---|---|
-| testEveryPassageMatchesItsStoredHash | Every one of 1,441 stored passages matches its SHA-256 |
+| testEveryPassageMatchesItsStoredHash | Every one of the 12,212 stored passages matches its SHA-256 |
 | testEveryPassageWasCheckedAgainstTheCanonicalXML | Every passage was matched to the eCFR XML when built |
 | testOneCharacterDifferenceIsDetected | Changing, deleting or adding one character in any passage is caught |
 | testOnlyWhitespaceMayDiffer | Whitespace is the only allowed difference ("20 Wh" → "20Wh" fails) |
@@ -91,7 +93,7 @@ The original tests, kept: expected rule sets for each material and mode,
 placard threshold at 453.9 / 454 kg, undetermined weight thresholds,
 ambiguous names, every input combination repeatable.
 
-## 7. Independent verifier (`tools/verify_corpus.py`, 1,502 checks)
+## 7. Independent verifier (`tools/verify_corpus.py`, 17,219 checks)
 
 Re-downloads the canonical eCFR XML and checks every passage hash, every
 passage's text in order, completeness of full sections, every HMT row column

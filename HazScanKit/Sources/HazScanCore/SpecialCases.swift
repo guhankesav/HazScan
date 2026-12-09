@@ -52,6 +52,15 @@ public enum Applicability: Hashable, Sendable {
         case .noneAuthorized: return "Column 8A: None"
         }
     }
+
+    /// Short form for badges on cards; `label` keeps the full wording.
+    public var shortLabel: String {
+        switch self {
+        case .notDetermined: return "Not determined"
+        case .notForMode(let mode, _): return "Not by \(mode.label.lowercased())"
+        case .noneAuthorized: return "8A: None"
+        }
+    }
 }
 
 /// One entry of the "Exceptions & Special Cases" section.

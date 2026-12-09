@@ -473,7 +473,8 @@ struct ApplicabilityBadge: View {
             case .noneAuthorized: return Brand.red
             }
         }()
-        Badge(text: applicability.label, color: color)
+        Badge(text: applicability.shortLabel, color: color)
+            .accessibilityLabel(applicability.label)
     }
 }
 
@@ -513,7 +514,12 @@ struct SpecialCaseView: View {
                 if let value = specialCase.tableValue {
                     LabeledContent("Table value", value: value)
                 }
-                ApplicabilityBadge(applicability: specialCase.applicability)
+                VStack(alignment: .leading, spacing: 4) {
+                    ApplicabilityBadge(applicability: specialCase.applicability)
+                    Text(specialCase.applicability.label + ".")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
                 if case .notForMode(_, let basis) = specialCase.applicability, let p = basis.passage.flatMap({ model.store.passages[$0] }) {
                     Text("The cited text limits it:").font(.subheadline.weight(.semibold))
                     ExcerptBlock(fragments: [basis], passage: p)

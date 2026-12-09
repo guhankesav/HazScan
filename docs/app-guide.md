@@ -17,8 +17,9 @@ Harshitha, Susana.
 |---|---|
 | Edition in the app | **49 CFR, eCFR as of 2026-11-12** |
 | Latest eCFR issue of Title 49 (checked 2026-11-19) | **2026-11-12** (eCFR up to date as of 2026-11-18) |
-| Changes to Parts 171, 172, 173, 176 since 2026-11-12 | **None** |
-| Result | The app's text is the current eCFR text |
+| Changes to Parts 171, 172, 173, 176 since 2026-11-12 | **None** as of 2026-11-19 |
+| Result | The app's text was the current eCFR text when checked |
+| Re-checked 2026-12-09 | eCFR issue of 2026-12-02 amends § 172.101 (bundled) and §§ 171.8, 173.29 (not bundled). **A rebuild is needed** |
 
 Where the edition is shown: the footer of every main screen, the launch
 screen, About › Edition (with the link `https://www.ecfr.gov/on/2026-11-12/title-49`),
@@ -26,7 +27,8 @@ the source footer under every regulatory passage, and the header and footer
 of every PDF report.
 
 To move to a newer edition: `python3 tools/build_corpus.py --date YYYY-MM-DD --refresh`,
-then `python3 tools/verify_corpus.py` and `swift test`.
+then `python3 tools/verify_corpus.py` and `swift test`. Full procedure:
+"Changing the data" in `../README.md`.
 
 ---
 
@@ -45,7 +47,10 @@ Shown for two seconds; a tap skips it.
 
 One question: what does the shipping paper declare? The search box takes a
 UN, NA or ID number or a name, and covers **all 2,480 entries** of the
-Hazardous Materials Table. Below are the materials with reviewed checklists.
+Hazardous Materials Table. The banner states that HazScan covers 49 CFR
+only and that the IMDG Code is not included (added after this screenshot was
+taken). Below are the materials with reviewed checklists (reviewed by the
+developers; CITAT review pending).
 The tray button opens this session's inspections; the ⓘ button opens About.
 
 ### 2.3 Search asks rather than guesses
@@ -115,16 +120,19 @@ a character. Cross-references open in the app or on eCFR.
 
 An exception (here § 173.185(c), smaller lithium cells) with its exact
 text and every condition to verify, each tied to the paragraph that states
-it. Always "Applicability not determined": HazScan never declares a
-shipment exempt.
+it. Always "Applicability not determined" (the badge on the card reads
+"Not determined"; the full wording is in the detail view and VoiceOver):
+HazScan never declares a shipment exempt.
 
 ### 2.11 Exception not available by vessel
 
 <img src="screenshots/tour/11-exception-not-by-vessel.png" width="260">
 
 When the cited text itself limits an exception to other modes, HazScan
-says so and quotes the limiting words ("For transportation by highway or
-rail only").
+says so ("Not available by vessel under the cited text"; the card badge
+reads "Not by vessel") and quotes the limiting words ("For transportation by
+highway or rail only"). A Column 8A value of "None" shows the badge
+"8A: None".
 
 ### 2.12 Special provision
 
@@ -185,7 +193,9 @@ them; "Clear this session now" clears them at once.
 
 <img src="screenshots/tour/19-about.png" width="260">
 
-What HazScan is, its coverage and limits, and the edition.
+What HazScan is, its coverage and limits (including "Covers 49 CFR only.
+The IMDG Code is not included", added after this screenshot), and the
+edition.
 
 ### 2.20 Credits and contact
 
@@ -218,7 +228,8 @@ Developer, contributors and contact.
    HazScanCore (Swift package, no UI)
    ├─ DataStore      loads corpus, materials, rules, exceptions; re-hashes every
    │                 passage at launch and withholds any that fail
-   ├─ RuleEngine     37 reviewed rules, conditions on Table columns and inputs
+   ├─ RuleEngine     37 rules (developer-reviewed, CITAT review pending),
+   │                 conditions on Table columns and inputs
    ├─ TableChecklist items generated from any row's columns
    ├─ SpecialCases   Column 8A, curated exceptions, special provisions, appendices
    ├─ Highlighter    styling runs that always join back to the exact text
@@ -238,7 +249,7 @@ Developer, contributors and contact.
 |---|---|---|
 | `corpus.json` | All regulatory text, the Table, the appendices | `tools/build_corpus.py` only |
 | `materials.json` | App data for the 5 reviewed entries (keywords, input choices) | Developers |
-| `rules.json` | 37 reviewed rules: conditions, source passage, exact excerpt, guidance | Developers |
+| `rules.json` | 37 rules (developer-reviewed, CITAT review pending): conditions, source passage, exact excerpt, guidance | Developers |
 | `exceptions.json` | 10 curated exceptions with exact conditions and mode limits | Developers |
 
 **Principles**

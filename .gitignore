@@ -6,3 +6,6 @@ xcuserdata/
 .swiftpm/
 tools/.cache/
 ~$*
+__pycache__/
+*.pyc
+build/
