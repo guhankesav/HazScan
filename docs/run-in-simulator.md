@@ -6,10 +6,8 @@ runs in it exactly as it does on a phone, fully offline.
 
 **What you need**
 
-- A Mac. The simulator runs only on macOS; there is no Windows or web version.
-  On Windows, or without a Mac, watch the
-  [2-minute demo video](demo/HazScan-demo.mp4) and the
-  [screen-by-screen guide](app-guide.md) instead.
+- A Mac. The simulator runs only on macOS. On a Windows laptop, try HazScan
+  in a web browser instead: see [try-on-windows.md](try-on-windows.md).
 - Xcode 16 or later, free from the Mac App Store, plus about 30 GB of free disk
   space for Xcode and the iOS simulator.
 - No Apple developer account and no iPhone.

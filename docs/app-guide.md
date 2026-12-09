@@ -13,7 +13,8 @@ Defense, Lean Innovation Lab, Carnegie Mellon University, with Professor
 **Kathleen H. Rice**, U.S. Coast Guard mission partner.
 
 **No iPhone?** Every screen below can be tried in the free iPhone simulator on
-a Mac: see [run-in-simulator.md](run-in-simulator.md).
+a Mac ([run-in-simulator.md](run-in-simulator.md)) or in a web browser on a
+Windows laptop ([try-on-windows.md](try-on-windows.md)).
 
 ---
 

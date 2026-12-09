@@ -83,9 +83,15 @@ any Mac. No iPhone and no Apple developer account are needed.
 4. After a few minutes a virtual iPhone opens with HazScan. Click to tap,
    drag to scroll, and type with the Mac keyboard.
 
-The full guide, with troubleshooting, is `docs/run-in-simulator.md`. Without
-a Mac (for example on Windows), watch the 2-minute demo video
-`docs/demo/HazScan-demo.mp4` and read `docs/app-guide.md`.
+The full guide, with troubleshooting, is `docs/run-in-simulator.md`.
+
+**On a Windows laptop**, HazScan can be tried hands-on in a web browser:
+the team uploads the app to Appetize.io, a service that runs an iPhone in a
+browser tab, and shares a link. Open it in Chrome or Edge and click "Tap to
+play". Government networks may block the site; a home network works. Steps
+for testers and for renewing the link are in `docs/try-on-windows.md`. The
+2-minute demo video `docs/demo/HazScan-demo.mp4` and `docs/app-guide.md`
+show the whole app without any setup.
 
 **Reading the labels**
 
@@ -400,6 +406,7 @@ removed instead.)
 | Document | Contents |
 |---|---|
 | `docs/run-in-simulator.md` | Running HazScan on a Mac without an iPhone |
+| `docs/try-on-windows.md` | Trying HazScan in a web browser on a Windows laptop |
 | `docs/demo/HazScan-demo.mp4` | 2-minute demo video |
 | `docs/app-guide.md` | Every screen with a screenshot and explanation; architecture |
 | `docs/HazScan-presentation.pptx` | Presentation deck |
