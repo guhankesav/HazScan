@@ -28,8 +28,8 @@ having no networking calls, which `PrivacyTests` checks (see
 [Architecture](#architecture)).
 
 **No iPhone?** On a Mac, run HazScan in the free iPhone simulator
-([guide](docs/run-in-simulator.md)). On a Windows laptop, try it in a web
-browser ([guide](docs/try-on-windows.md)).
+([guide](docs/run-in-simulator.md)). On a Windows laptop or any computer,
+[open HazScan in your web browser](https://appetize.io/app/b_5tzt2nvozfwgtrvtrzv7unfsru) ([guide](docs/try-on-windows.md)).
 
 <p>
   <img src="docs/screenshots/tour/02-home.png" width="230" alt="Home screen with the HazScan banner and the covered materials">
@@ -57,7 +57,7 @@ and have the differences reviewed before any field use.
 |---|---|
 | Demo video (2 min) | [docs/demo/HazScan-demo.mp4](docs/demo/HazScan-demo.mp4) |
 | Run the app on a Mac without an iPhone (simulator guide) | [docs/run-in-simulator.md](docs/run-in-simulator.md) |
-| Try the app on a Windows laptop, in a web browser | [docs/try-on-windows.md](docs/try-on-windows.md) |
+| Try the app on a Windows laptop, in a web browser | [Open HazScan in the browser](https://appetize.io/app/b_5tzt2nvozfwgtrvtrzv7unfsru) · [guide](docs/try-on-windows.md) |
 | Ready-made simulator build of the app (for Appetize or a Mac simulator) | [HazScan-simulator.zip](https://github.com/guhankesav/HazScan/releases/download/v1.0-handover/HazScan-simulator.zip) in the [v1.0-handover release](https://github.com/guhankesav/HazScan/releases/tag/v1.0-handover) |
 | Handover for the U.S. Coast Guard and CITAT: quick start, features, information used, testing, privacy, limits, troubleshooting, maintenance, decisions needed, glossary, contacts | [docs/handover/HazScan-Handover.md](docs/handover/HazScan-Handover.md) (also [PDF](docs/handover/HazScan-Handover.pdf) and [Word](docs/handover/HazScan-Handover.docx)) |
 | Every screen explained, and the architecture | [docs/app-guide.md](docs/app-guide.md) |

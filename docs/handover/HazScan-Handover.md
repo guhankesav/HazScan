@@ -85,11 +85,11 @@ any Mac. No iPhone and no Apple developer account are needed.
 
 The full guide, with troubleshooting, is `docs/run-in-simulator.md`.
 
-**On a Windows laptop**, HazScan can be tried hands-on in a web browser:
-the team uploads the app to Appetize.io, a service that runs an iPhone in a
-browser tab, and shares a link. Open it in Chrome or Edge and click "Tap to
-play". Government networks may block the site; a home network works. Steps
-for testers and for renewing the link are in `docs/try-on-windows.md`. The
+**On a Windows laptop**, HazScan can be tried hands-on in a web browser, with
+nothing to install: open `https://appetize.io/app/b_5tzt2nvozfwgtrvtrzv7unfsru` in Chrome or Edge and click "Tap to play". An
+iPhone running HazScan appears in the page (hosted by Appetize.io). Government
+networks may block the site; a home network works. Steps and a short test
+inspection are in `docs/try-on-windows.md`. The
 2-minute demo video `docs/demo/HazScan-demo.mp4` and `docs/app-guide.md`
 show the whole app without any setup.
 
